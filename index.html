@@ -2,4181 +2,951 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="明空原版生存服务器：正版审核、红石自由、公平秩序和稳定机器。">
     <title>明空原版生存服务器</title>
     <link rel="apple-touch-icon" href="image/icon.png" sizes="180x180">
     <link rel="icon" href="image/icon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="image/icon.png" sizes="16x16" type="image/png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.3.2/css/bootstrap-responsive.min.css">
     <style>
-        :root {
-            --yellow: #FFD31E;
-            --cyan: #3FFFF3;
-            --ink: #111111;
-            --paper: #F6F2E8;
-            --white: #FFFFFF;
-        }
-
-        * {
-            box-sizing: border-box;
-            border-radius: 0 !important;
-        }
-
         html {
             scroll-behavior: smooth;
         }
 
         body {
-            margin: 0;
-            min-height: 100vh;
-            color: var(--ink);
-            background: var(--paper);
-            font-family: "Inter", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+            padding-top: 60px;
+            color: #333;
+            background-color: #d7e5f3;
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, .35) 50%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, .35) 50%, transparent 50%);
+            background-size: 18px 18px;
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
             cursor: url("cursors/ani1043.cur"), auto;
-            overflow-x: hidden;
         }
 
-        body.menu-open {
-            overflow: hidden;
-        }
-
-        ::selection {
-            color: var(--ink);
-            background: var(--cyan);
-        }
-
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--paper);
-            border-left: 2px solid var(--ink);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--ink);
-            border: 2px solid var(--paper);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
+        a,
         button,
-        a {
+        .btn {
             cursor: inherit;
         }
 
-        .metro-page {
-            position: relative;
-            min-height: 100vh;
-            background: var(--paper);
+        .navbar .brand {
+            font-weight: bold;
+            letter-spacing: 1px;
         }
 
-        .metro-nav {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: var(--white);
-            color: var(--ink);
-            border-bottom: 3px solid var(--ink);
-            transition: transform 0.28s ease;
-        }
-
-        .nav-shell {
-            width: min(1180px, calc(100% - 32px));
-            margin: 0 auto;
-            min-height: 72px;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            grid-column: 2;
-            align-items: center;
-            gap: 4px;
-            font-weight: 900;
-        }
-
-        .nav-brand {
-            grid-column: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-self: start;
-            gap: 10px;
-            min-width: 0;
-            font-size: 18px;
-            font-weight: 950;
-            letter-spacing: -0.04em;
-        }
-
-        .nav-brand-icon {
-            display: grid;
-            width: 38px;
-            height: 38px;
-            flex: 0 0 auto;
-            place-items: center;
-            overflow: hidden;
-            color: var(--ink);
-            background: var(--cyan);
-            border: 2px solid var(--ink);
-        }
-
-        .nav-brand-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .brand img {
+            width: 24px;
+            height: 24px;
+            margin: -3px 7px 0 0;
+            vertical-align: middle;
             image-rendering: pixelated;
         }
 
-        .nav-brand-icon i {
-            width: 21px;
-            height: 21px;
-            stroke-width: 2.8;
+        .navbar-text .label {
+            margin-left: 8px;
         }
 
-        .nav-server-status {
-            grid-column: 3;
-            display: inline-flex;
-            align-items: center;
-            justify-self: end;
-            gap: 9px;
-            color: var(--ink);
-            font-size: 0.78rem;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            white-space: nowrap;
+        .page-frame {
+            padding: 22px 0 40px;
         }
 
-        .status-dot {
-            width: 12px;
-            height: 12px;
-            flex: 0 0 auto;
-            background: var(--yellow);
-            border: 2px solid var(--ink);
-        }
-
-        .nav-server-status.is-online .status-dot {
-            background: #39d98a;
-        }
-
-        .nav-server-status.is-offline .status-dot {
-            background: #a8a8a8;
-        }
-
-        .nav-server-players {
-            line-height: 1;
-        }
-
-        .nav-link {
+        .hero-unit {
             position: relative;
-            display: inline-flex;
-            align-items: center;
-            min-height: 52px;
-            padding: 0 18px;
-            color: var(--ink);
-            transition: color 0.2s ease;
+            overflow: hidden;
+            margin-bottom: 22px;
+            border: 1px solid #9fb6c9;
+            border-radius: 6px;
+            background: #f7fbff;
+            background: linear-gradient(#ffffff, #e8f2fb);
+            box-shadow: 0 2px 8px rgba(35, 75, 105, .28), inset 0 1px 0 #fff;
         }
 
-        .nav-link::after {
-            content: "";
+        .hero-unit:before {
             position: absolute;
-            right: 18px;
-            bottom: 9px;
-            left: 18px;
-            height: 4px;
-            background: var(--yellow);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.2s ease;
+            top: 0;
+            right: 0;
+            width: 210px;
+            height: 210px;
+            content: "";
+            background: #f5d34f;
+            border-left: 1px solid rgba(0, 0, 0, .15);
+            border-bottom: 1px solid rgba(0, 0, 0, .15);
+            border-radius: 0 0 0 180px;
+            opacity: .55;
         }
 
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            transform: scaleX(1);
-            transform-origin: left;
-        }
-
-        .nav-toggle {
-            display: none;
-            grid-column: 3;
-            justify-self: end;
-            width: 50px;
-            height: 50px;
-            align-items: center;
-            justify-content: center;
-            color: var(--ink);
-            background: var(--yellow);
-            border: 0;
-            font-size: 28px;
-        }
-
-        .mobile-panel {
-            display: none;
-            background: var(--white);
-            color: var(--ink);
-            border-top: 3px solid var(--ink);
-        }
-
-        .mobile-panel.open {
-            display: block;
-        }
-
-        .mobile-panel .nav-link {
-            color: var(--ink);
-            width: 100%;
-            border-bottom: 2px solid var(--ink);
-        }
-
-        .hero {
-            min-height: calc(100vh - 72px);
-            display: grid;
-            grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
-            align-items: stretch;
-            width: min(1380px, 100%);
-            margin: 0 auto;
-            border-left: 6px solid var(--ink);
-            border-right: 6px solid var(--ink);
-            background: var(--paper);
+        .hero-unit h1 {
+            position: relative;
+            margin-bottom: 14px;
+            color: #1d4d78;
+            font-size: 54px;
+            line-height: 1;
+            text-shadow: 0 2px 0 #fff;
         }
 
         .hero-copy {
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 640px;
-            padding: clamp(40px, 7vw, 110px) clamp(24px, 6vw, 86px);
-            background: var(--yellow);
-            border-right: 6px solid var(--ink);
-            overflow: hidden;
+            max-width: 670px;
         }
 
-        .hero-orbit,
-        .hero-pixel-field {
-            position: absolute;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .hero-orbit {
-            border: 5px solid var(--ink);
-            border-radius: 50% !important;
-            opacity: 0.16;
-        }
-
-        .hero-orbit--one {
-            top: -158px;
-            right: -158px;
-            width: 356px;
-            height: 356px;
-        }
-
-        .hero-orbit--two {
-            bottom: 92px;
-            left: -88px;
-            width: 184px;
-            height: 184px;
-            border-color: var(--cyan);
-            opacity: 0.78;
-        }
-
-        .hero-pixel-field {
-            top: 26px;
-            right: 30px;
-            display: grid;
-            grid-template-columns: repeat(4, 14px);
-            gap: 8px;
-        }
-
-        .hero-pixel-field span {
-            display: block;
-            width: 14px;
-            height: 14px;
-            background: var(--ink);
-        }
-
-        .hero-pixel-field span:nth-child(3n) {
-            background: var(--cyan);
-        }
-
-        .hero-copy::before {
-            content: "MK000";
-            position: absolute;
-            left: -12px;
-            bottom: -42px;
-            color: #E0B900;
-            font-size: clamp(92px, 17vw, 260px);
-            font-weight: 950;
-            line-height: 0.8;
-            letter-spacing: 0;
-        }
-
-        .launch-tag {
+        .launch-badge {
             position: relative;
-            z-index: 1;
-            display: inline-flex;
-            width: fit-content;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 26px;
-            padding: 9px 14px;
-            color: #fff;
-            background: var(--ink);
-            font-size: 13px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .launch-tag i {
-            color: var(--cyan);
-        }
-
-        .hero h1 {
-            position: relative;
-            z-index: 1;
-            max-width: 820px;
-            margin: 0;
-            font-size: clamp(54px, 8vw, 132px);
-            font-weight: 950;
-            line-height: 0.86;
-            letter-spacing: 0;
-        }
-
-        .hero-title-char {
             display: inline-block;
-            will-change: transform;
-        }
-
-        .hero-lede {
-            position: relative;
-            z-index: 1;
-            max-width: 650px;
-            margin: 28px 0 0;
-            font-size: clamp(18px, 2vw, 26px);
-            font-weight: 850;
-            line-height: 1.42;
+            margin-bottom: 12px;
+            padding: 5px 10px;
+            border: 1px solid #c58a00;
+            border-radius: 4px;
+            color: #5d4300;
+            background: #ffd96b;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
         }
 
         .hero-actions {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 34px;
-        }
-
-        .metro-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            min-height: 54px;
-            padding: 0 22px;
-            border: 4px solid var(--ink);
-            background: var(--white);
-            color: var(--ink);
-            font-weight: 950;
-            letter-spacing: 0;
-            text-transform: uppercase;
-            transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
-        }
-
-        .metro-button:hover {
-            transform: translateY(-3px);
-            background: var(--yellow);
-        }
-
-        .metro-button:active {
-            transform: translateY(0);
-        }
-
-        .metro-button.primary {
-            background: var(--cyan);
-        }
-
-        .metro-button.dark {
-            background: var(--ink);
-            color: #fff;
-        }
-
-        .metro-button.dark:hover {
-            background: var(--cyan);
-            color: var(--ink);
-        }
-
-        .hero-stage {
-            position: relative;
-            min-height: 760px;
-            background: var(--cyan);
-            overflow: hidden;
-            padding: clamp(18px, 4vw, 54px);
-        }
-
-        .status-stage-tilt {
-            position: relative;
-            z-index: 1;
-            height: 100%;
-        }
-
-        .stage-sky {
-            position: absolute;
-            inset: 0;
-            background: var(--cyan);
-        }
-
-        .stage-sky::before {
-            display: none;
-        }
-
-        .status-stage-shell {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            height: auto;
-            min-height: 650px;
-            grid-template-rows: minmax(260px, 1.1fr) minmax(180px, 0.78fr) auto;
-            gap: 14px;
-            will-change: transform;
-        }
-
-        .mc-server-card {
-            display: grid;
-            grid-template-columns: 88px minmax(0, 1fr);
-            gap: 16px;
-            min-height: 266px;
-            padding: 18px;
-            border: 6px solid var(--ink);
-            background: var(--white);
-            overflow: hidden;
-        }
-
-        .mc-server-icon {
-            display: grid;
-            width: 88px;
-            height: 88px;
-            place-items: center;
-            align-self: start;
-            border: 4px solid var(--ink);
-            background: var(--paper);
-            overflow: hidden;
-        }
-
-        .mc-server-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            image-rendering: pixelated;
-        }
-
-        .mc-server-icon i {
-            width: 40px;
-            height: 40px;
-            stroke-width: 2.8;
-        }
-
-        .mc-server-main {
-            min-width: 0;
-        }
-
-        .mc-server-topline {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .mc-server-title {
-            margin: 0;
-            font-size: clamp(24px, 4vw, 48px);
-            font-weight: 950;
-            line-height: 0.94;
-            letter-spacing: 0;
-        }
-
-        .mc-version {
-            padding: 6px 9px;
-            border: 3px solid var(--ink);
-            background: var(--yellow);
-            font-size: 12px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .mc-motd {
-            min-height: 76px;
-            padding: 12px;
-            border: 4px solid var(--ink);
-            background: var(--ink);
-            color: var(--white);
-            font-family: "SFMono-Regular", Consolas, monospace;
-            font-size: clamp(14px, 1.5vw, 18px);
-            font-weight: 800;
-            line-height: 1.45;
-            overflow-wrap: anywhere;
-        }
-
-        .mc-motd span {
-            font: inherit;
-        }
-
-        .mc-address-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            margin-top: 14px;
-            font-weight: 950;
-        }
-
-        .mc-address-row code {
-            padding: 6px 9px;
-            border: 3px solid var(--ink);
-            background: var(--cyan);
-            font-family: "SFMono-Regular", Consolas, monospace;
-            font-size: 16px;
-            font-weight: 950;
-        }
-
-        .status-chart-card,
-        .status-metrics {
-            border: 6px solid var(--ink);
-            background: var(--white);
-        }
-
-        .status-chart-card {
-            display: grid;
-            grid-template-rows: auto minmax(120px, 1fr);
-            min-height: 184px;
-            padding: 14px 16px 10px;
-        }
-
-        .chart-head {
-            display: flex;
-            justify-content: space-between;
-            gap: 14px;
-            font-size: 12px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .player-chart {
-            width: 100%;
-            height: 100%;
-            min-height: 130px;
-        }
-
-        .chart-grid {
-            stroke: var(--ink);
-            stroke-width: 2;
-        }
-
-        .chart-area {
-            fill: var(--cyan);
-        }
-
-        .chart-line {
-            fill: none;
-            stroke: var(--ink);
-            stroke-width: 5;
-            stroke-linecap: square;
-            stroke-linejoin: miter;
-        }
-
-        .chart-dot {
-            fill: var(--yellow);
-            stroke: var(--ink);
-            stroke-width: 3;
-        }
-
-        .status-metrics {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0;
-        }
-
-        .metric-cell {
-            min-height: 108px;
-            padding: 16px;
-            border-right: 4px solid var(--ink);
-            overflow: hidden;
-        }
-
-        .metric-cell:last-child {
-            border-right: 0;
-        }
-
-        .metric-label {
-            display: block;
-            margin-bottom: 12px;
-            font-size: 12px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .metric-value {
-            display: block;
-            font-size: clamp(24px, 3vw, 42px);
-            font-weight: 950;
-            line-height: 0.98;
-        }
-
-        .metric-value.online {
-            color: var(--ink);
-        }
-
-        .metric-value.offline {
-            color: var(--ink);
-            background: var(--yellow);
-            width: fit-content;
-            padding: 4px 8px;
-        }
-
-        .metric-note {
-            display: block;
-            margin-top: 8px;
-            font-size: 12px;
-            font-weight: 850;
-        }
-
-        .micro-label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 12px;
-            font-weight: 950;
-            letter-spacing: 0;
-            text-transform: uppercase;
-        }
-
-        #ipAddress {
-            font-family: "SFMono-Regular", Consolas, monospace;
-            font-size: clamp(24px, 3vw, 42px);
-            font-weight: 950;
-            line-height: 1;
-            word-break: break-all;
-        }
-
-        #serverIP {
-            font-family: "SFMono-Regular", Consolas, monospace;
-            font-size: 16px;
-            font-weight: 950;
-            line-height: 1.1;
-            word-break: break-all;
-        }
-
-        .ticker {
-            display: flex;
-            overflow: hidden;
-            border-top: 6px solid var(--ink);
-            border-bottom: 6px solid var(--ink);
-            background: var(--ink);
-            color: #fff;
-        }
-
-        .ticker-track {
-            display: flex;
-            min-width: max-content;
-            animation: ticker 22s linear infinite;
-        }
-
-        .ticker-track.is-gsap-animated {
-            animation: none;
-        }
-
-        .ticker span {
-            display: inline-flex;
-            align-items: center;
-            min-height: 58px;
-            padding: 0 34px;
-            font-size: 18px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .ticker b {
-            color: var(--yellow);
-        }
-
-        @keyframes ticker {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        .section-band {
-            width: min(1180px, calc(100% - 32px));
-            margin: 0 auto;
-            padding: 94px 0;
-        }
-
-        .section-head {
-            display: grid;
-            grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.45fr);
-            gap: 36px;
-            align-items: end;
-            margin-bottom: 34px;
-        }
-
-        .section-kicker {
-            display: inline-flex;
-            width: fit-content;
-            margin-bottom: 16px;
-            padding: 8px 12px;
-            background: var(--cyan);
-            color: var(--ink);
-            font-size: 13px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .section-head h2 {
-            margin: 0;
-            font-size: clamp(40px, 6vw, 84px);
-            font-weight: 950;
-            line-height: 0.92;
-            letter-spacing: 0;
-        }
-
-        .section-head p {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 800;
-            line-height: 1.6;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(12, minmax(0, 1fr));
-            border: 3px solid var(--ink);
-            background: var(--ink);
-            gap: 3px;
-        }
-
-        .feature-tile {
-            position: relative;
-            min-height: 334px;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            color: var(--ink);
-            background: var(--white);
-            overflow: hidden;
-        }
-
-        .feature-tile:nth-child(1) {
-            grid-column: span 5;
-        }
-
-        .feature-tile:nth-child(2) {
-            grid-column: span 7;
-        }
-
-        .feature-tile:nth-child(3) {
-            grid-column: span 7;
-        }
-
-        .feature-tile:nth-child(4) {
-            grid-column: span 5;
-        }
-
-        .feature-tile:nth-child(5),
-        .feature-tile:nth-child(6) {
-            grid-column: span 6;
-        }
-
-        .feature-tile.yellow {
-            background: var(--yellow);
-        }
-
-        .feature-tile.cyan {
-            background: var(--cyan);
-        }
-
-        .feature-tile.paper {
-            background: var(--white);
-        }
-
-        .tile-index {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            font-size: 13px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .tile-index i {
-            width: 34px;
-            height: 34px;
-            stroke-width: 2.6;
-        }
-
-        .feature-tile h3 {
-            margin: 22px 0 10px;
-            font-size: clamp(26px, 3vw, 44px);
-            font-weight: 950;
-            line-height: 0.95;
-            letter-spacing: 0;
-        }
-
-        .feature-tile p {
-            max-width: 420px;
-            margin: 0;
-            font-size: 17px;
-            font-weight: 800;
-            line-height: 1.5;
-        }
-
-        .tile-action {
-            display: inline-flex;
-            width: fit-content;
-            align-items: center;
-            gap: 8px;
-            margin-top: 24px;
-            padding: 10px 12px;
-            background: var(--ink);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .advantage-visual {
-            position: relative;
-            height: 84px;
             margin-top: 22px;
-            overflow: hidden;
-            border-top: 3px solid var(--ink);
-            border-bottom: 3px solid var(--ink);
-            background: var(--white);
         }
 
-        .verified-visual {
-            display: grid;
-            place-items: center;
-        }
-
-        .verified-seal {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            width: 46px;
-            height: 46px;
-            place-items: center;
-            border: 3px solid var(--ink);
-            background: var(--yellow);
-        }
-
-        .verified-seal i {
-            width: 26px;
-            height: 26px;
-            stroke-width: 3.2;
-        }
-
-        .verified-scan {
-            position: absolute;
-            top: -14px;
-            right: 0;
-            left: 0;
-            height: 14px;
-            background: var(--cyan);
-            border-top: 3px solid var(--ink);
-            border-bottom: 3px solid var(--ink);
-        }
-
-        .redstone-visual {
-            display: flex;
-            align-items: center;
-            justify-content: space-evenly;
-        }
-
-        .redstone-wire {
-            position: absolute;
-            top: 50%;
-            right: 0;
-            left: 0;
-            height: 4px;
-            background: var(--ink);
-            transform: translateY(-50%);
-        }
-
-        .redstone-node {
-            position: relative;
-            z-index: 1;
-            width: 20px;
-            height: 20px;
-            border: 3px solid var(--ink);
-            background: var(--yellow);
-        }
-
-        .community-visual {
-            display: flex;
-            align-items: end;
-            justify-content: center;
-            gap: 9px;
-            padding: 15px;
-        }
-
-        .community-member {
-            width: 34px;
-            border: 3px solid var(--ink);
-            background: var(--cyan);
-        }
-
-        .community-member:nth-child(1) { height: 34px; }
-        .community-member:nth-child(2) { height: 54px; background: var(--yellow); }
-        .community-member:nth-child(3) { height: 43px; }
-        .community-member:nth-child(4) { height: 62px; background: var(--yellow); }
-        .community-member:nth-child(5) { height: 35px; }
-
-        .stability-visual {
-            display: flex;
-            align-items: end;
-            gap: 8px;
-            padding: 13px 18px;
-        }
-
-        .stability-bar {
-            flex: 1;
-            min-width: 10px;
-            border: 3px solid var(--ink);
-            background: var(--cyan);
-            transform-origin: bottom;
-        }
-
-        .stability-bar:nth-child(1) { height: 32%; }
-        .stability-bar:nth-child(2) { height: 60%; }
-        .stability-bar:nth-child(3) { height: 82%; background: var(--yellow); }
-        .stability-bar:nth-child(4) { height: 50%; }
-        .stability-bar:nth-child(5) { height: 72%; }
-        .stability-bar:nth-child(6) { height: 92%; background: var(--yellow); }
-
-        .fair-visual {
-            display: grid;
-            grid-template-columns: 1fr 3px 1fr;
-            align-items: center;
-            background: var(--paper);
-        }
-
-        .fair-divider {
-            height: 100%;
-            background: var(--ink);
-        }
-
-        .fair-block {
-            height: 32px;
-            border: 3px solid var(--ink);
-            background: var(--cyan);
-        }
-
-        .fair-block.left {
-            margin-left: 16%;
-        }
-
-        .fair-block.right {
-            margin-right: 16%;
-            background: var(--yellow);
-        }
-
-        .update-visual {
-            display: flex;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .update-track {
-            display: block;
-            width: 100%;
-            height: 24px;
-            border: 3px solid var(--ink);
-            background: var(--white);
-        }
-
-        .update-progress {
-            display: block;
-            width: 78%;
-            height: 100%;
-            background: var(--cyan);
-            transform-origin: left;
-        }
-
-        .update-cursor {
-            position: absolute;
-            top: 12px;
-            left: 18px;
-            width: 20px;
-            height: 56px;
-            border: 3px solid var(--ink);
-            background: var(--yellow);
-        }
-
-        .manifesto {
-            position: relative;
-            height: 100svh;
-            min-height: 720px;
-            overflow: hidden;
-            color: var(--white);
-            background: var(--ink);
-            border-top: 6px solid var(--ink);
-            border-bottom: 6px solid var(--ink);
-        }
-
-        .manifesto::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            opacity: 0.12;
-            background-image: linear-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.32) 1px, transparent 1px);
-            background-size: 64px 64px;
-            pointer-events: none;
-        }
-
-        .manifesto__inner {
-            position: relative;
-            width: min(1380px, 100%);
-            height: 100%;
-            margin: 0 auto;
-            padding: clamp(30px, 4vw, 58px);
-        }
-
-        .manifesto__topline {
-            position: relative;
-            z-index: 3;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            padding-bottom: 18px;
-            border-bottom: 3px solid var(--white);
-            font-size: 12px;
-            font-weight: 950;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .manifesto__topline strong {
-            color: var(--yellow);
-        }
-
-        .manifesto__phase {
-            display: inline-grid;
-            grid-template-columns: 3ch max-content;
-            align-items: baseline;
-            gap: 10px;
-            white-space: nowrap;
-        }
-
-        .manifesto__phase-current {
-            position: relative;
-            display: block;
-            width: 3ch;
-            height: 1.2em;
-            overflow: hidden;
-            color: var(--cyan);
-            font-size: 18px;
-            letter-spacing: 0;
-        }
-
-        .manifesto__phase-current span {
-            position: absolute;
-            inset: 0;
-        }
-
-        .manifesto__phase-current span:not(:first-child) {
-            visibility: hidden;
-            opacity: 0;
-        }
-
-        .manifesto__ghost {
-            position: absolute;
-            z-index: 0;
-            top: 50%;
-            left: -3vw;
-            color: rgba(255, 255, 255, 0.055);
-            font-size: clamp(150px, 25vw, 430px);
-            font-weight: 950;
-            line-height: 0.7;
-            white-space: nowrap;
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-
-        .manifesto__stage {
-            position: relative;
-            z-index: 1;
-            height: calc(100% - 92px);
-        }
-
-        .manifesto-frame {
-            position: absolute;
-            inset: 0;
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.52fr);
-            align-items: center;
-            gap: clamp(28px, 6vw, 92px);
-            padding: 42px 0 56px;
-        }
-
-        .manifesto-frame:not(.is-active) {
-            visibility: hidden;
-            opacity: 0;
-        }
-
-        .manifesto-frame__kicker {
-            display: inline-flex;
-            width: fit-content;
-            margin-bottom: 22px;
-            padding: 9px 13px;
-            color: var(--ink);
-            background: var(--cyan);
-            border: 3px solid var(--white);
-            font-size: 13px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .manifesto-frame:nth-child(2) .manifesto-frame__kicker {
-            background: var(--yellow);
-        }
-
-        .manifesto-frame:nth-child(3) .manifesto-frame__kicker {
-            background: var(--white);
-        }
-
-        .manifesto-frame h2 {
-            max-width: 920px;
-            margin: 0;
-            font-size: clamp(58px, 9.2vw, 146px);
-            font-weight: 950;
-            line-height: 0.82;
-            letter-spacing: -0.045em;
-        }
-
-        .manifesto-frame h2 span {
-            display: block;
-            width: fit-content;
-            color: var(--ink);
-            background: var(--yellow);
-            padding: 0.04em 0.11em 0.1em;
-        }
-
-        .manifesto-frame:nth-child(2) h2 span {
-            background: var(--cyan);
-        }
-
-        .manifesto-frame:nth-child(3) h2 span {
-            background: var(--white);
-        }
-
-        .manifesto-card {
-            position: relative;
-            padding: 26px;
-            color: var(--ink);
-            background: var(--white);
-            border: 5px solid var(--white);
-            box-shadow: 14px 14px 0 var(--cyan);
-        }
-
-        .manifesto-frame:nth-child(2) .manifesto-card {
-            color: var(--white);
-            background: var(--ink);
-            box-shadow: 14px 14px 0 var(--yellow);
-        }
-
-        .manifesto-frame:nth-child(3) .manifesto-card {
-            box-shadow: 14px 14px 0 var(--yellow);
-        }
-
-        .manifesto-card__label {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            padding-bottom: 14px;
-            border-bottom: 3px solid currentColor;
-            font-size: 12px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .manifesto-card strong {
-            display: block;
-            margin-top: 22px;
-            font-size: clamp(30px, 3.8vw, 58px);
-            font-weight: 950;
-            line-height: 0.92;
-        }
-
-        .manifesto-card p {
-            margin: 18px 0 0;
-            font-size: 17px;
-            font-weight: 800;
-            line-height: 1.55;
-        }
-
-        .manifesto-card__tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 24px;
-        }
-
-        .manifesto-card__tags span {
-            padding: 7px 9px;
-            color: var(--ink);
-            background: var(--yellow);
-            border: 3px solid var(--ink);
-            font-size: 11px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .manifesto-frame:nth-child(2) .manifesto-card__tags span {
-            color: var(--ink);
-            background: var(--cyan);
-            border-color: var(--white);
-        }
-
-        .manifesto__progress {
-            position: absolute;
-            z-index: 4;
-            right: clamp(30px, 4vw, 58px);
-            bottom: clamp(24px, 3vw, 42px);
-            left: clamp(30px, 4vw, 58px);
-            height: 12px;
-            border: 3px solid var(--white);
-            background: var(--ink);
-        }
-
-        .manifesto__progress-fill {
-            display: block;
-            width: 100%;
-            height: 100%;
-            background: var(--yellow);
-            transform: scaleX(0.08);
-            transform-origin: left;
-        }
-
-        .split-zone {
-            display: grid;
-            grid-template-columns: 0.82fr 1.18fr;
-            border-top: 6px solid var(--ink);
-            border-bottom: 6px solid var(--ink);
-            background: var(--ink);
-        }
-
-        .contact-panel,
-        .join-panel {
-            min-height: 580px;
-            padding: clamp(30px, 5vw, 66px);
-        }
-
-        .contact-panel {
-            background: var(--cyan);
-            border-right: 6px solid var(--ink);
-        }
-
-        .join-panel {
-            display: grid;
-            align-items: center;
-            padding: clamp(20px, 3vw, 38px);
-            background: var(--white);
-        }
-
-        .panel-title {
-            margin: 0 0 28px;
-            font-size: clamp(34px, 5vw, 70px);
-            font-weight: 950;
-            line-height: 0.96;
-            letter-spacing: 0;
-        }
-
-        .contact-actions {
-            display: grid;
-            gap: 14px;
-            margin-top: 34px;
-        }
-
-        .qq-button {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            gap: 16px;
-            width: 100%;
-            min-height: 120px;
-            padding: 22px 24px;
-            color: var(--ink);
-            background: var(--yellow);
-            border: 4px solid var(--ink);
-            font: inherit;
-            text-align: left;
-            transition: transform 0.16s ease, background 0.16s ease;
-        }
-
-        .qq-button:hover {
-            transform: translateY(-3px);
-            background: var(--white);
-        }
-
-        .qq-button i {
-            width: 34px;
-            height: 34px;
-            stroke-width: 2.7;
-        }
-
-        .qq-button-label {
-            display: grid;
-            gap: 5px;
-            font-size: 13px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .qq-button-label strong {
-            font-size: clamp(28px, 4vw, 54px);
-            line-height: 0.9;
-            letter-spacing: 0;
-        }
-
-        .qq-button-status {
-            font-size: 12px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .contact-links .metro-button {
-            flex: 1;
-        }
-
-        .panel-copy {
-            max-width: 640px;
-            margin: 0;
-            font-size: 18px;
-            font-weight: 800;
-            line-height: 1.6;
-        }
-
-        .steps {
-            display: grid;
-            gap: 18px;
-        }
-
-        .step {
-            display: grid;
-            grid-template-columns: 92px minmax(0, 1fr);
-            min-height: 120px;
-            border: 4px solid var(--ink);
-            background: var(--paper);
-        }
-
-        .step-no {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--yellow);
-            border-right: 4px solid var(--ink);
-            font-size: 42px;
-            font-weight: 950;
-        }
-
-        .step-body {
-            min-width: 0;
-            padding: 18px 20px;
-        }
-
-        .step-body h3 {
-            margin: 0 0 8px;
-            font-size: 24px;
-            font-weight: 950;
-        }
-
-        .step-body p {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 750;
-            line-height: 1.5;
-        }
-
-        .code-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .server-tag {
-            display: inline-flex;
-            max-width: 100%;
-            padding: 8px 10px;
-            background: var(--ink);
-            color: #fff;
-            font-family: "SFMono-Regular", Consolas, monospace;
-            font-size: 15px;
-            font-weight: 950;
-            line-height: 1.2;
-            overflow-wrap: anywhere;
-        }
-
-        .join-tutorial {
-            width: min(100%, 790px);
-            margin: 0 auto;
-            font-family: "Courier New", "Noto Sans SC", monospace;
-        }
-
-        .join-tutorial-heading {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 18px;
-            margin: 0 0 14px;
-            font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
-        }
-
-        .join-tutorial-heading strong {
-            font-size: clamp(24px, 3vw, 38px);
-            font-weight: 950;
-            line-height: 1;
-        }
-
-        .join-tutorial-heading span {
-            color: #656565;
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .mc-tutorial-screen {
-            position: relative;
-            min-height: 510px;
-            overflow: hidden;
-            color: var(--white);
-            background:
-                linear-gradient(135deg, rgba(13, 30, 37, 0.38), rgba(3, 11, 13, 0.72)),
-                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 8px),
-                linear-gradient(135deg, #66889b 0 36%, #50714d 36% 68%, #27412e 68%);
-            border: 4px solid var(--ink);
-            box-shadow: 8px 8px 0 var(--ink);
-            isolation: isolate;
-        }
-
-        .mc-tutorial-screen::before,
-        .mc-tutorial-screen::after {
-            position: absolute;
-            z-index: -1;
-            content: "";
-            background: rgba(13, 46, 29, 0.42);
-        }
-
-        .mc-tutorial-screen::before {
-            width: 42%;
-            height: 64%;
-            right: -6%;
-            bottom: -10%;
-            clip-path: polygon(0 100%, 0 46%, 16% 46%, 16% 23%, 38% 23%, 38% 0, 62% 0, 62% 34%, 82% 34%, 82% 12%, 100% 12%, 100% 100%);
-        }
-
-        .mc-tutorial-screen::after {
-            width: 36%;
-            height: 74%;
-            left: -6%;
-            bottom: -16%;
-            clip-path: polygon(0 100%, 0 18%, 17% 18%, 17% 0, 37% 0, 37% 30%, 55% 30%, 55% 9%, 75% 9%, 75% 42%, 100% 42%, 100% 100%);
-        }
-
-        .mc-tutorial-content {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 502px;
-            padding: clamp(22px, 4vw, 44px);
-        }
-
-        .mc-screen-title {
-            margin: 0 0 clamp(20px, 4vw, 34px);
-            color: #fff;
-            font-size: clamp(24px, 4vw, 39px);
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            line-height: 1;
-            text-align: center;
-            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.72);
-        }
-
-        .mc-home-actions {
-            display: grid;
-            width: min(100%, 500px);
-            gap: 12px;
-            margin: auto;
-        }
-
-        .mc-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 58px;
-            padding: 10px 18px;
-            color: var(--ink);
-            background: var(--white);
-            border: 2px solid var(--ink);
-            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.72);
-            font: inherit;
-            font-size: clamp(16px, 2.3vw, 22px);
-            font-weight: 900;
-            line-height: 1;
-        }
-
-        .mc-button--wide {
-            width: 100%;
-        }
-
-        .mc-button--disabled {
-            color: #747474;
-            background: #dddddd;
-        }
-
-        .mc-button--join {
-            color: var(--white);
-            background: var(--ink);
-        }
-
-        .mc-home-note,
-        .mc-screen-footnote {
-            margin: 26px 0 0;
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-align: center;
-            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.75);
-        }
-
-        .mc-server-list {
-            display: grid;
-            flex: 1;
-            align-content: start;
-            gap: 9px;
-            min-height: 208px;
-            padding: 10px;
-            background: rgba(10, 13, 13, 0.68);
-            border: 2px solid rgba(255, 255, 255, 0.76);
-        }
-
-        .tutorial-server-card {
-            display: grid;
-            grid-template-columns: 46px minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 12px;
-            padding: 9px 12px;
-            color: var(--white);
-            background: rgba(42, 57, 65, 0.88);
-            border: 2px solid transparent;
-            text-align: left;
-        }
-
-        .tutorial-server-card.is-selected {
-            border-color: var(--white);
-            background: rgba(73, 106, 120, 0.96);
-        }
-
-        .tutorial-server-icon {
-            width: 46px;
-            height: 46px;
-            background: linear-gradient(135deg, var(--yellow) 0 45%, #d79717 45% 62%, #59a44a 62%);
-            border: 2px solid var(--ink);
-            box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.28);
-        }
-
-        .tutorial-server-copy {
-            min-width: 0;
-        }
-
-        .tutorial-server-copy strong,
-        .tutorial-server-copy span {
-            display: block;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .tutorial-server-copy strong {
-            font-size: clamp(15px, 2vw, 21px);
-        }
-
-        .tutorial-server-copy span {
-            margin-top: 4px;
-            color: #7dffd2;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .tutorial-ping {
-            display: flex;
-            align-items: end;
-            gap: 2px;
-            height: 20px;
-        }
-
-        .tutorial-ping i {
-            display: block;
-            width: 4px;
-            background: #56ff64;
-        }
-
-        .tutorial-ping i:nth-child(1) { height: 7px; }
-        .tutorial-ping i:nth-child(2) { height: 12px; }
-        .tutorial-ping i:nth-child(3) { height: 17px; }
-
-        .mc-list-empty {
-            display: grid;
-            min-height: 142px;
-            place-items: center;
-            color: rgba(255, 255, 255, 0.82);
-            font-size: 15px;
-            font-weight: 800;
-            text-align: center;
-            white-space: pre-line;
-        }
-
-        .mc-list-controls {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        .mc-list-controls .mc-button--wide {
-            grid-column: span 2;
-        }
-
-        .mc-form {
-            display: grid;
-            gap: 13px;
-            width: min(100%, 610px);
-            margin: 0 auto;
-        }
-
-        .mc-field-label {
-            display: grid;
-            gap: 7px;
-            color: var(--white);
-            font-size: 17px;
-            font-weight: 900;
-            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.72);
-        }
-
-        .mc-field-value {
-            display: flex;
-            align-items: center;
-            min-height: 52px;
-            padding: 10px 14px;
-            color: var(--white);
-            background: #161616;
-            border: 2px solid #dedede;
-            box-shadow: inset 0 0 0 2px #4a4a4a;
-            font-size: 20px;
-            font-weight: 900;
-        }
-
-        .mc-field-value.is-active {
-            border-color: var(--yellow);
-        }
-
-        .mc-caret {
-            width: 10px;
-            height: 24px;
-            margin-left: 3px;
-            background: var(--white);
-        }
-
-        .mc-form-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .mc-tutorial-cursor {
-            position: absolute;
-            z-index: 4;
-            top: 0;
-            left: 0;
-            width: 31px;
-            height: 43px;
-            pointer-events: none;
-            filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.56));
-            transform-origin: 3px 3px;
-        }
-
-        .mc-tutorial-cursor svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .mc-tutorial-complete {
-            position: absolute;
-            z-index: 3;
-            right: 18px;
-            bottom: 16px;
-            padding: 8px 10px;
-            color: var(--ink);
-            background: var(--yellow);
-            border: 2px solid var(--ink);
-            font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
-            font-size: 12px;
-            font-weight: 950;
-        }
-
-        .stats-strip {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            border-top: 6px solid var(--ink);
-            border-bottom: 6px solid var(--ink);
-            background: var(--ink);
-            gap: 6px;
-        }
-
-        .stat-cell {
-            min-height: 148px;
-            padding: 24px;
-            background: var(--yellow);
-        }
-
-        .stat-cell:nth-child(2) {
-            background: var(--cyan);
-        }
-
-        .stat-cell:nth-child(3) {
-            background: var(--white);
-        }
-
-        .stat-cell:nth-child(4) {
-            background: var(--ink);
-            color: #fff;
-        }
-
-        .stat-cell span {
-            display: block;
-            font-size: 13px;
-            font-weight: 950;
-            text-transform: uppercase;
-        }
-
-        .stat-cell strong {
-            display: block;
-            margin-top: 16px;
-            font-size: clamp(30px, 4vw, 58px);
-            font-weight: 950;
-            line-height: 0.92;
-        }
-
-        .site-footer {
-            display: grid;
-            gap: 16px;
-            justify-items: center;
-            padding: 44px 24px 52px;
-            color: #fff;
-            background: var(--ink);
-            border-top: 6px solid var(--yellow);
-            font-weight: 900;
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .footer-links a {
-            position: relative;
-            padding: 4px 0;
-            color: var(--white);
-            transition: color 0.18s ease;
-        }
-
-        .footer-links a::after {
-            content: "";
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            height: 3px;
-            background: var(--cyan);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.18s ease;
-        }
-
-        .footer-links a:hover,
-        .footer-links a:focus-visible {
-            color: var(--cyan);
-        }
-
-        .footer-links a:hover::after,
-        .footer-links a:focus-visible::after {
-            transform: scaleX(1);
-        }
-
-        .footer-links a:nth-child(2):hover,
-        .footer-links a:nth-child(2):focus-visible {
-            color: var(--yellow);
-        }
-
-        .footer-links a:nth-child(2)::after {
-            background: var(--yellow);
-        }
-
-        .footer-links a:nth-child(3)::after {
-            background: var(--white);
+        .hero-actions .btn {
+            margin: 0 8px 8px 0;
         }
 
         .copy-note {
-            position: relative;
-            z-index: 1;
-            max-width: 640px;
-            margin: 28px 0 0;
-            font-weight: 850;
-            line-height: 1.5;
+            margin-top: 8px;
+            color: #657786;
+            font-size: 13px;
         }
 
-        .copy-note code {
-            display: inline-flex;
-            padding: 2px 6px;
+        .status-board {
+            border: 1px solid #a8bccb;
+            border-radius: 5px;
             background: #fff;
-            border: 2px solid var(--ink);
-            font-weight: 950;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, .18);
         }
 
-        @media (max-width: 1024px) {
-            .nav-link {
-                padding: 0 10px;
+        .status-head {
+            padding: 9px 12px;
+            border-bottom: 1px solid #c7d6e2;
+            border-radius: 5px 5px 0 0;
+            color: #fff;
+            background: #2b5876;
+            background: linear-gradient(#3d789f, #244963);
+            font-weight: bold;
+            text-shadow: 0 -1px 0 rgba(0, 0, 0, .45);
+        }
+
+        .status-body {
+            padding: 14px;
+        }
+
+        .server-row {
+            min-height: 74px;
+        }
+
+        .server-icon {
+            float: left;
+            width: 64px;
+            height: 64px;
+            margin-right: 14px;
+            border: 1px solid #777;
+            border-radius: 3px;
+            background: #e3e3e3;
+            box-shadow: inset 0 1px 0 #fff;
+        }
+
+        .server-icon img {
+            width: 64px;
+            height: 64px;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .server-title {
+            margin: 0 0 4px;
+            font-size: 20px;
+            line-height: 1.2;
+        }
+
+        .motd {
+            min-height: 20px;
+            margin: 4px 0 8px;
+            color: #555;
+        }
+
+        .status-grid {
+            margin: 12px 0 0;
+        }
+
+        .status-grid th {
+            width: 96px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .server-load {
+            margin: 11px 0 4px;
+        }
+
+        .ticker {
+            margin: 18px 0 28px;
+            padding: 8px 10px;
+            border: 1px solid #c5b15d;
+            border-radius: 4px;
+            background: #fff8cf;
+            color: #624b00;
+            font-weight: bold;
+            box-shadow: inset 0 1px 0 #fff;
+        }
+
+        .section {
+            padding: 26px 0 6px;
+        }
+
+        .section-title {
+            margin: 0 0 18px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #b5c6d6;
+            color: #234963;
+            font-size: 30px;
+            line-height: 1.2;
+            text-shadow: 0 1px 0 #fff;
+        }
+
+        .section-kicker {
+            display: block;
+            color: #798a98;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .feature-card {
+            min-height: 255px;
+            margin-bottom: 22px;
+            border-color: #b8c8d6;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .16);
+        }
+
+        .feature-card .caption {
+            padding: 13px;
+        }
+
+        .feature-number {
+            display: inline-block;
+            margin-bottom: 9px;
+            padding: 3px 7px;
+            border-radius: 3px;
+            color: #fff;
+            background: #477fa4;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 9px;
+            color: #1e4c69;
+            font-size: 23px;
+        }
+
+        .feature-visual {
+            height: 94px;
+            border-bottom: 1px solid #d3dde5;
+            background-color: #edf6ff;
+            background-image:
+                linear-gradient(45deg, rgba(71, 127, 164, .15) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(71, 127, 164, .15) 25%, transparent 25%);
+            background-size: 22px 22px;
+        }
+
+        .feature-visual.yellow {
+            background-color: #fff2b8;
+        }
+
+        .feature-visual.green {
+            background-color: #dff4d7;
+        }
+
+        .feature-visual.red {
+            background-color: #f8d8d8;
+        }
+
+        .manifesto-card {
+            min-height: 190px;
+            border: 1px solid #b5c6d6;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .16);
+        }
+
+        .manifesto-card .well {
+            margin-bottom: 0;
+            border-radius: 5px 5px 0 0;
+            background: #f2f7fb;
+        }
+
+        .manifesto-card .box-inner {
+            padding: 16px;
+        }
+
+        .manifesto-card h3 {
+            margin-top: 0;
+            color: #21475f;
+        }
+
+        .tag-list .label {
+            margin-right: 5px;
+        }
+
+        .info-strip {
+            margin: 24px 0 20px;
+            overflow: hidden;
+            border: 1px solid #9eb1bf;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .14);
+        }
+
+        .info-cell {
+            float: left;
+            width: 25%;
+            margin: 0;
+            padding: 18px 0;
+            border-left: 1px solid #d4dde4;
+            text-align: center;
+        }
+
+        .info-cell:first-child {
+            border-left: 0;
+        }
+
+        .info-cell span {
+            display: block;
+            color: #8292a0;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .info-cell strong {
+            display: block;
+            margin-top: 4px;
+            color: #234963;
+            font-size: 20px;
+        }
+
+        .join-steps {
+            counter-reset: join-step;
+            margin-left: 0;
+            list-style: none;
+        }
+
+        .join-steps li {
+            position: relative;
+            margin-bottom: 10px;
+            padding: 11px 12px 11px 50px;
+            border: 1px solid #c9d4dd;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .join-steps li:before {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            color: #fff;
+            background: #3b79a4;
+            content: counter(join-step);
+            counter-increment: join-step;
+            font-weight: bold;
+            line-height: 24px;
+            text-align: center;
+        }
+
+        .contact-box {
+            border: 1px solid #adc1d1;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .14);
+        }
+
+        .contact-box .box-inner {
+            padding: 20px;
+        }
+
+        .contact-actions .btn {
+            margin: 0 8px 10px 0;
+        }
+
+        .footer {
+            margin: 38px 0 0;
+            padding: 18px 0 10px;
+            border-top: 1px solid #afc1d0;
+            color: #677b8c;
+            text-align: center;
+            text-shadow: 0 1px 0 #fff;
+        }
+
+        .footer a {
+            margin: 0 7px;
+        }
+
+        @media (max-width: 979px) {
+            body {
+                padding-top: 0;
             }
 
-            .nav-link::after {
-                right: 10px;
-                left: 10px;
-            }
-
-            .nav-brand {
-                gap: 8px;
-                font-size: 16px;
-            }
-
-            .nav-server-status {
-                gap: 9px;
-                font-size: 0.78rem;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                border-left: 0;
-                border-right: 0;
-            }
-
-            .hero-copy {
-                min-height: auto;
-                border-right: 0;
-                border-bottom: 6px solid var(--ink);
-            }
-
-            .hero-stage {
-                min-height: 780px;
-            }
-
-            .section-head,
-            .split-zone {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-panel {
-                border-right: 0;
-                border-bottom: 6px solid var(--ink);
-            }
-
-            .stats-strip {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            .navbar-fixed-top {
+                margin-bottom: 0;
             }
         }
 
-        @media (max-width: 760px) {
-            .nav-toggle-icon {
-                display: inline-block;
-                transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        @media (max-width: 767px) {
+            body {
+                padding-right: 12px;
+                padding-left: 12px;
             }
 
-            .metro-nav.menu-open .nav-toggle-icon {
-                transform: rotate(90deg);
+            .hero-unit {
+                padding: 34px 22px;
             }
 
-            .mobile-panel {
-                display: block;
-                max-height: 0;
-                overflow: hidden;
-                visibility: hidden;
-                opacity: 0;
-                transform: translateY(-12px);
+            .hero-unit h1 {
+                font-size: 40px;
+            }
+
+            .info-cell {
+                width: 50%;
+                border-top: 1px solid #d4dde4;
+            }
+
+            .info-cell:nth-child(1),
+            .info-cell:nth-child(2) {
                 border-top: 0;
-                pointer-events: none;
-                transition:
-                    max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.24s ease,
-                    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0.4s;
             }
 
-            .mobile-panel.open {
-                max-height: var(--mobile-menu-height, 320px);
-                visibility: visible;
-                opacity: 1;
-                transform: translateY(0);
-                pointer-events: auto;
-                transition:
-                    max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.22s ease,
-                    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s;
-            }
-
-            .mobile-panel .nav-link {
-                padding-left: 30px;
-                opacity: 0;
-                transform: translateX(-24px);
-                transition:
-                    background-color 0.2s ease,
-                    opacity 0.2s ease,
-                    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-
-            .mobile-panel .nav-link::before {
-                position: absolute;
-                top: 11px;
-                bottom: 11px;
-                left: 0;
-                width: 6px;
-                content: "";
-                background: var(--cyan);
-                transform: scaleY(0);
-                transform-origin: center;
-                transition:
-                    background-color 0.2s ease,
-                    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-
-            .mobile-panel .nav-link.active {
-                background: rgba(63, 255, 243, 0.1);
-            }
-
-            .mobile-panel .nav-link.active::before {
-                transform: scaleY(1);
-            }
-
-            .mobile-panel .nav-link:hover,
-            .mobile-panel .nav-link:focus-visible {
-                background: rgba(255, 211, 30, 0.16);
-            }
-
-            .mobile-panel .nav-link:hover::before,
-            .mobile-panel .nav-link:focus-visible::before {
-                background: var(--yellow);
-                transform: scaleY(1);
-            }
-
-            .mobile-panel.open .nav-link {
-                opacity: 1;
-                transform: translateX(0);
-            }
-
-            .mobile-panel.open .nav-link:nth-child(1) { transition-delay: 0.04s; }
-            .mobile-panel.open .nav-link:nth-child(2) { transition-delay: 0.08s; }
-            .mobile-panel.open .nav-link:nth-child(3) { transition-delay: 0.12s; }
-            .mobile-panel.open .nav-link:nth-child(4) { transition-delay: 0.16s; }
-            .mobile-panel.open .nav-link:nth-child(5) { transition-delay: 0.20s; }
-
-            .mobile-panel .nav-link::after {
-                display: none;
-            }
-
-            .nav-shell {
-                width: 100%;
-                min-height: 64px;
-                grid-template-columns: minmax(0, 1fr) auto;
-                padding: 0 16px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .nav-server-status {
-                display: none;
-            }
-
-            .nav-toggle {
-                grid-column: 2;
-                display: inline-flex;
-            }
-
-            .hero h1 {
-                font-size: clamp(46px, 16vw, 76px);
-            }
-
-            .hero-copy {
-                padding: 42px 18px 50px;
-            }
-
-            .hero-orbit--one {
-                top: -108px;
-                right: -112px;
-                width: 270px;
-                height: 270px;
-            }
-
-            .hero-pixel-field {
-                right: 18px;
-                grid-template-columns: repeat(3, 12px);
-                gap: 6px;
-            }
-
-            .hero-pixel-field span {
-                width: 12px;
-                height: 12px;
-            }
-
-            .hero-stage {
-                min-height: 0;
-                padding: 18px;
-            }
-
-            .status-stage-shell {
-                min-height: 0;
-                grid-template-rows: auto 210px auto;
-            }
-
-            .mc-server-card {
-                grid-template-columns: 1fr;
-            }
-
-            .status-metrics {
-                grid-template-columns: 1fr;
-            }
-
-            .metric-cell {
-                border-right: 0;
-                border-bottom: 4px solid var(--ink);
-            }
-
-            .metric-cell:last-child {
-                border-bottom: 0;
-            }
-
-            .section-band {
-                padding: 64px 0;
-            }
-
-            .feature-grid,
-            .stats-strip {
-                grid-template-columns: 1fr;
-            }
-
-            .manifesto {
-                height: auto;
-                min-height: 0;
-            }
-
-            .manifesto__inner {
-                padding: 34px 18px 54px;
-            }
-
-            .manifesto__ghost,
-            .manifesto__progress,
-            .manifesto__phase {
-                display: none;
-            }
-
-            .manifesto__stage {
-                height: auto;
-            }
-
-            .manifesto-frame,
-            .manifesto-frame:not(.is-active) {
-                position: relative;
-                inset: auto;
-                display: grid;
-                grid-template-columns: 1fr;
-                visibility: visible;
-                gap: 26px;
-                padding: 58px 0;
-                opacity: 1;
-                border-bottom: 3px solid var(--white);
-            }
-
-            .manifesto-frame:last-child {
-                border-bottom: 0;
-            }
-
-            .manifesto-frame h2 {
-                font-size: clamp(48px, 16vw, 78px);
-            }
-
-            .manifesto-card {
-                padding: 22px;
-                box-shadow: 9px 9px 0 var(--cyan);
-            }
-
-            .feature-tile,
-            .feature-tile:nth-child(1),
-            .feature-tile:nth-child(2),
-            .feature-tile:nth-child(3),
-            .feature-tile:nth-child(4),
-            .feature-tile:nth-child(5),
-            .feature-tile:nth-child(6) {
-                grid-column: span 1;
-            }
-
-            .step {
-                grid-template-columns: 64px minmax(0, 1fr);
-            }
-
-            .step-no {
-                font-size: 30px;
-            }
-
-            .metro-button {
-                width: 100%;
-                min-height: 58px;
-            }
-
-            .contact-links {
-                display: grid;
-            }
-
-            .join-panel {
-                min-height: 0;
-                padding: 18px;
-            }
-
-            .join-tutorial-heading {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .mc-tutorial-screen {
-                min-height: 500px;
-                box-shadow: 5px 5px 0 var(--ink);
-            }
-
-            .mc-tutorial-content {
-                min-height: 492px;
-                padding: 20px 16px;
-            }
-
-            .mc-screen-title {
-                font-size: 25px;
-            }
-
-            .mc-list-controls,
-            .mc-form-actions {
-                gap: 7px;
-            }
-
-            .mc-button {
-                min-height: 50px;
-                padding: 8px 10px;
-                font-size: 15px;
-            }
-
-            .tutorial-server-card {
-                grid-template-columns: 38px minmax(0, 1fr) auto;
-                gap: 8px;
-                padding: 7px;
-            }
-
-            .tutorial-server-icon {
-                width: 38px;
-                height: 38px;
-            }
-
-            .tutorial-server-copy span {
-                font-size: 10px;
-            }
-
-            .mc-field-label {
-                font-size: 15px;
-            }
-
-            .mc-field-value {
-                min-height: 48px;
-                font-size: 16px;
+            .info-cell:nth-child(3) {
+                border-left: 0;
             }
         }
-
-        @media (min-width: 601px) and (max-width: 760px) and (hover: hover) and (pointer: fine) {
-            .nav-shell {
-                width: min(1180px, calc(100% - 32px));
-                min-height: 72px;
-                grid-template-columns: 1fr auto 1fr;
-                padding: 0;
-            }
-
-            .nav-links {
-                display: flex;
-                grid-column: 2;
-            }
-
-            .nav-toggle {
-                display: none;
-            }
-
-            .mobile-panel,
-            .mobile-panel.open {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-
     </style>
 </head>
 <body>
-    <div class="metro-page">
-        <nav id="navbar" class="metro-nav">
-            <div class="nav-shell">
-                <a href="#home" class="nav-brand" aria-label="返回明空生存首页">
-                    <span class="nav-brand-icon" aria-hidden="true"><img src="image/icon.png"></span>
-                    <span>明空生存</span>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="navbar-inner">
+            <div class="container">
+                <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
                 </a>
-
-                <div class="nav-links" aria-label="主导航">
-                    <a href="#home" class="nav-link">关于我们</a>
-                    <a href="#features" class="nav-link">服务器特点</a>
-                    <a href="#contact" class="nav-link">联系我们</a>
-                    <a href="#join" class="nav-link">加入服务器</a>
-                    <a href="zanzhu.html" class="nav-link">赞助我们</a>
-                </div>
-
-                <div id="nav-server-status" class="nav-server-status" aria-live="polite">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span id="nav-server-players" class="nav-server-players">-- 人在线</span>
-                </div>
-
-                <button id="nav-toggle" type="button" class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-mobile-menu">
-                    <i class="bi bi-list nav-toggle-icon" id="nav-toggle-icon"></i>
-                </button>
-            </div>
-
-            <div id="nav-mobile-menu" class="mobile-panel" aria-hidden="true" inert>
-                <a href="#home" class="nav-link">关于我们</a>
-                <a href="#features" class="nav-link">服务器特点</a>
-                <a href="#contact" class="nav-link">联系我们</a>
-                <a href="#join" class="nav-link">加入服务器</a>
-                <a href="zanzhu.html" class="nav-link">赞助我们</a>
-            </div>
-        </nav>
-
-        <main>
-            <section id="home" class="hero">
-                <div class="hero-copy">
-                    <span class="hero-orbit hero-orbit--one" aria-hidden="true"></span>
-                    <span class="hero-orbit hero-orbit--two" aria-hidden="true"></span>
-                    <span class="hero-pixel-field" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-                    <div class="launch-tag hero-reveal"><i data-lucide="radio-tower"></i> Survival Server Launch</div>
-                    <h1 class="hero-title">明空原版生存</h1>
-                    <p class="hero-lede hero-reveal">正版审核、红石自由、公平秩序和稳定机器。把这里想成一个没有过度装饰的方块城市，重点是创造、协作和长期在线。</p>
-
-                    <div class="hero-actions hero-reveal">
-                        <button id="copy-ip" class="metro-button primary" type="button">
-                            <i data-lucide="copy"></i>
-                            复制域名
-                        </button>
-                        <button id="refresh-status" class="metro-button" type="button">
-                            <i data-lucide="activity"></i>
-                            刷新状态
-                        </button>
-                    </div>
-
-                    <p class="copy-note hero-reveal">复制失败时可手动选中：<code id="ipAddress">mk000.cc</code></p>
-                </div>
-
-                <div class="hero-stage" aria-label="服务器发布视觉">
-                    <div class="stage-sky"></div>
-                    <div class="status-stage-tilt">
-                    <div id="server-status-app" class="status-stage-shell hero-reveal" aria-live="polite">
-                        <div class="mc-server-card">
-                            <div class="mc-server-icon"><i data-lucide="server"></i></div>
-                            <div class="mc-server-main">
-                                <div class="mc-server-topline">
-                                    <h3 class="mc-server-title">明空原版生存</h3>
-                                    <span id="fallback-card-version" class="mc-version">读取中</span>
-                                </div>
-                                <div class="mc-motd">正在获取服务器状态...</div>
-                                <div class="mc-address-row"><span>服务器地址</span><code id="serverIP">mk000.cc</code></div>
-                            </div>
-                        </div>
-                        <div class="status-chart-card">
-                            <div class="chart-head">
-                                <span>Realtime Players</span>
-                                <span id="fallback-chart-label">等待首个数据点</span>
-                            </div>
-                            <svg class="player-chart" viewBox="0 0 620 150" role="img" aria-label="实时在线玩家折线图" preserveAspectRatio="none">
-                                <line class="chart-grid" x1="12" y1="38" x2="608" y2="38"></line>
-                                <line class="chart-grid" x1="12" y1="82" x2="608" y2="82"></line>
-                                <line class="chart-grid" x1="12" y1="126" x2="608" y2="126"></line>
-                                <path id="fallback-chart-area" class="chart-area" d="M 12 138 L 608 138 L 608 138 L 12 138 Z"></path>
-                                <path id="fallback-chart-line" class="chart-line" d="M 12 138 L 608 138"></path>
-                                <g id="fallback-chart-dots"></g>
-                            </svg>
-                        </div>
-                        <div class="status-metrics">
-                            <div class="metric-cell">
-                                <span class="metric-label">在线人数</span>
-                                <span id="fallback-metric-players" class="metric-value">0 / ?</span>
-                                <span class="metric-note">随折线图同步更新</span>
-                            </div>
-                            <div class="metric-cell">
-                                <span class="metric-label">服务器情况</span>
-                                <span id="fallback-metric-situation" class="metric-value">正在检测</span>
-                                <span id="serverStatus" class="metric-note">正在获取服务器状态...</span>
-                            </div>
-                            <div class="metric-cell">
-                                <span class="metric-label">版本 / 更新时间</span>
-                                <span id="fallback-metric-version" class="metric-value">读取中</span>
-                                <span id="fallback-metric-time" class="metric-note">--:--</span>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="ticker" aria-hidden="true">
-                <div class="ticker-track">
-                    <span><b>MK000.CC</b> / 原版生存</span>
-                    <span><b>正版审核</b> / 白名单准入</span>
-                    <span><b>PLAYER</b> / 素质极高</span>
-                    <span><b>SERVER</b> / <del>稳定度高</del></span>
-                    <span><b>MK000.CC</b> / 原版生存</span>
-                    <span><b>正版审核</b> / 白名单准入</span>
-                    <span><b>PLAYER</b> / 素质极高</span>
-                    <span><b>SERVER</b> / <del>稳定度高</del></span>
+                <a class="brand" href="#home"><img src="image/icon.png" alt="">明空生存</a>
+                <div class="nav-collapse collapse">
+                    <ul class="nav">
+                        <li class="active"><a href="#home">关于我们</a></li>
+                        <li><a href="#features">服务器玩法</a></li>
+                        <li><a href="#manifesto">长期生存</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#join">加入服务器</a></li>
+                        <li><a href="zanzhu.html">赞助我们</a></li>
+                    </ul>
+                    <p class="navbar-text pull-right">
+                        <span id="navbar-status">-- 人在线</span>
+                        <span class="label" id="navbar-label">检测中</span>
+                    </p>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <section id="features" class="section-band">
-                <div class="section-head">
-                    <div>
-                        <span class="section-kicker">Why Mingkong</span>
-                        <h2>服务器玩法。</h2>
-                    </div>
-                    <p>每一项都是服务器体验的一个明确承诺。</p>
-                </div>
+    <div class="container page-frame">
+        <section id="home" class="hero-unit">
+            <div class="hero-copy">
+                <span class="launch-badge">Survival Server Launch</span>
+                <h1>明空原版生存</h1>
+                <p>正版审核、红石自由、公平秩序和稳定机器。把这里想成一个没有过度装饰的方块城市，重点是创造、协作和长期在线。</p>
+                <p class="hero-actions">
+                    <button id="copy-ip" class="btn btn-primary btn-large" type="button">复制域名</button>
+                    <button id="refresh-status" class="btn btn-large" type="button">刷新状态</button>
+                    <a class="btn btn-success btn-large" href="#contact">进入审核</a>
+                </p>
+                <p class="copy-note">复制失败时可手动选中：<code id="ipAddress">mk000.cc</code></p>
+            </div>
+        </section>
 
-                <div class="feature-grid">
-                    <article class="feature-tile cyan">
-                        <div class="tile-index"><span>01 / Verified</span><i data-lucide="shield-check"></i></div>
-                        <div class="advantage-visual verified-visual" aria-hidden="true">
-                            <span class="verified-scan"></span>
-                            <span class="verified-seal"><i data-lucide="badge-check"></i></span>
+        <div class="row-fluid">
+            <div class="span8">
+                <div class="status-board">
+                    <div class="status-head">服务器状态</div>
+                    <div class="status-body">
+                        <div class="server-row clearfix">
+                            <div class="server-icon" id="server-icon"><img src="image/icon.png" alt="服务器图标"></div>
+                            <h2 class="server-title">明空原版生存 <small id="status-version">读取中</small></h2>
+                            <p class="motd" id="status-motd">正在获取服务器状态...</p>
+                            <p>服务器地址：<code id="serverIP">mk000.cc</code></p>
                         </div>
-                        <div>
+                        <div class="progress progress-striped active server-load">
+                            <div id="player-progress" class="bar bar-success" style="width: 0%;"></div>
+                        </div>
+                        <table class="table table-condensed status-grid">
+                            <tbody>
+                                <tr>
+                                    <th>在线人数</th>
+                                    <td id="players-count">0 / ?</td>
+                                </tr>
+                                <tr>
+                                    <th>服务器情况</th>
+                                    <td><span id="serverStatus" class="label">正在检测</span></td>
+                                </tr>
+                                <tr>
+                                    <th>更新时间</th>
+                                    <td id="updated-time">--:--</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="span4">
+                <div class="well">
+                    <h3>快速信息</h3>
+                    <p>这里适合一起开荒、交易、建筑、搞大型工程，也适合慢慢认识新朋友。</p>
+                    <ul class="unstyled">
+                        <li><span class="label label-info">Server</span> mk000.cc</li>
+                        <li><span class="label label-success">Access</span> 正版 + 审核</li>
+                        <li><span class="label label-warning">Group</span> 272175145</li>
+                        <li><span class="label">Version</span> 26.1.2</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="ticker">
+            <marquee scrollamount="5">
+                MK000.CC / 原版生存　　正版审核 / 白名单准入　　PLAYER / 素质极高　　SERVER / 稳定度高　　MK000.CC / 原版生存
+            </marquee>
+        </div>
+
+        <section id="features" class="section">
+            <span class="section-kicker">Why Mingkong</span>
+            <h2 class="section-title">服务器玩法。</h2>
+            <p class="lead">每一项都是服务器体验的一个明确承诺。</p>
+
+            <div class="row-fluid">
+                <div class="span4">
+                    <div class="thumbnail feature-card">
+                        <div class="feature-visual"></div>
+                        <div class="caption">
+                            <span class="feature-number">01 / Verified</span>
                             <h3>正版服</h3>
                             <p>正版账号加审核门槛，先把环境质量抬起来，再让长期玩家安心建设。</p>
-                            <a href="dh.html#MK-ZB" class="tile-action">Learn More <i data-lucide="arrow-up-right"></i></a>
+                            <p><a class="btn btn-small" href="dh.html#MK-ZB">Learn More</a></p>
                         </div>
-                    </article>
-
-                    <article class="feature-tile paper">
-                        <div class="tile-index"><span>02 / Redstone</span><i data-lucide="cpu"></i></div>
-                        <div class="advantage-visual redstone-visual" aria-hidden="true">
-                            <span class="redstone-wire"></span>
-                            <span class="redstone-node"></span>
-                            <span class="redstone-node"></span>
-                            <span class="redstone-node"></span>
-                            <span class="redstone-node"></span>
-                            <span class="redstone-node"></span>
-                        </div>
-                        <div>
+                    </div>
+                </div>
+                <div class="span4">
+                    <div class="thumbnail feature-card">
+                        <div class="feature-visual red"></div>
+                        <div class="caption">
+                            <span class="feature-number">02 / Redstone</span>
                             <h3>红石生电</h3>
                             <p>除出生点为中心 10000 x 10000 格范围外，不限制红石，留足工程空间。</p>
-                            <a href="dh.html#MK-HS" class="tile-action">Learn More <i data-lucide="arrow-up-right"></i></a>
+                            <p><a class="btn btn-small" href="dh.html#MK-HS">Learn More</a></p>
                         </div>
-                    </article>
-
-                    <article class="feature-tile yellow">
-                        <div class="tile-index"><span>03 / Community</span><i data-lucide="users"></i></div>
-                        <div class="advantage-visual community-visual" aria-hidden="true">
-                            <span class="community-member"></span>
-                            <span class="community-member"></span>
-                        </div>
-                        <div>
+                    </div>
+                </div>
+                <div class="span4">
+                    <div class="thumbnail feature-card">
+                        <div class="feature-visual green"></div>
+                        <div class="caption">
+                            <span class="feature-number">03 / Community</span>
                             <h3>友好的玩家</h3>
                             <p>适合一起开荒、交易、建筑、搞大型工程，也适合慢慢认识新朋友。</p>
-                            <a href="dh.html#MK-FRIEND" class="tile-action">Learn More <i data-lucide="arrow-up-right"></i></a>
+                            <p><a class="btn btn-small" href="dh.html#MK-FRIEND">Learn More</a></p>
                         </div>
-                    </article>
+                    </div>
+                </div>
+            </div>
 
-                    <article class="feature-tile paper">
-                        <div class="tile-index"><span>04 / Hardware</span><i data-lucide="server"></i></div>
-                        <div class="advantage-visual stability-visual" aria-hidden="true">
-                            <span class="stability-bar"></span>
-                            <span class="stability-bar"></span>
-                            <span class="stability-bar"></span>
-                            <span class="stability-bar"></span>
-                            <span class="stability-bar"></span>
-                            <span class="stability-bar"></span>
-                        </div>
-                        <div>
+            <div class="row-fluid">
+                <div class="span4">
+                    <div class="thumbnail feature-card">
+                        <div class="feature-visual"></div>
+                        <div class="caption">
+                            <span class="feature-number">04 / Hardware</span>
                             <h3>稳定运行</h3>
                             <p>采用 i9-14900K 级别 CPU，给日常生存和复杂机器留出更强余量。</p>
-                            <a href="dh.html#MK-STABLE" class="tile-action">Learn More <i data-lucide="arrow-up-right"></i></a>
+                            <p><a class="btn btn-small" href="dh.html#MK-STABLE">Learn More</a></p>
                         </div>
-                    </article>
-
-                    <article class="feature-tile cyan">
-                        <div class="tile-index"><span>05 / Fair Play</span><i data-lucide="swords"></i></div>
-                        <div class="advantage-visual fair-visual" aria-hidden="true">
-                            <span class="fair-block left"></span>
-                            <span class="fair-divider"></span>
-                            <span class="fair-block right"></span>
-                        </div>
-                        <div>
+                    </div>
+                </div>
+                <div class="span4">
+                    <div class="thumbnail feature-card">
+                        <div class="feature-visual yellow"></div>
+                        <div class="caption">
+                            <span class="feature-number">05 / Fair Play</span>
                             <h3>公正游戏</h3>
                             <p>维持更干净的游戏秩序，删掉容易引战的内容，让规则服务于体验。</p>
-                            <a href="dh.html#MK-FAIR" class="tile-action">Learn More <i data-lucide="arrow-up-right"></i></a>
+                            <p><a class="btn btn-small" href="dh.html#MK-FAIR">Learn More</a></p>
                         </div>
-                    </article>
-
-                    <article class="feature-tile yellow">
-                        <div class="tile-index"><span>06 / Updates</span><i data-lucide="sparkles"></i></div>
-                        <div class="advantage-visual update-visual" aria-hidden="true">
-                            <span class="update-track"><span class="update-progress"></span></span>
-                        </div>
-                        <div>
+                    </div>
+                </div>
+                <div class="span4">
+                    <div class="thumbnail feature-card">
+                        <div class="feature-visual green"></div>
+                        <div class="caption">
+                            <span class="feature-number">06 / Updates</span>
                             <h3>持续更新</h3>
                             <p>内容和玩法继续迭代，让服务器不是一次性热闹，而是长期有新鲜感。</p>
-                            <a href="dh.html#MK-UPDATE" class="tile-action">Learn More <i data-lucide="arrow-up-right"></i></a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section class="manifesto" aria-labelledby="manifesto-title">
-                <div class="manifesto__inner">
-                    <div class="manifesto__topline">
-                        <span><strong>//</strong> Mingkong Manifesto</span>
-                        <span class="manifesto__phase" aria-hidden="true"><span class="manifesto__phase-current"><span>01</span><span>02</span><span>03</span></span><span>/ 03 · Scroll to explore</span></span>
-                    </div>
-
-                    <div class="manifesto__ghost" aria-hidden="true">长期生存</div>
-
-                    <div class="manifesto__stage">
-                        <article class="manifesto-frame is-active">
-                            <div class="manifesto-frame__copy">
-                                <span class="manifesto-frame__kicker">01 / Access &amp; Fairness</span>
-                                <h2 id="manifesto-title">先筛选<br><span>同行的人。</span></h2>
-                            </div>
-                            <div class="manifesto-card">
-                                <span class="manifesto-card__label"><span>World Rule 01</span><span>Verified</span></span>
-                                <strong>门槛用来保护创造。</strong>
-                                <p>正版审核与公平秩序，付费反作弊，吓到了吧。</p>
-                                <div class="manifesto-card__tags"><span>正版审核</span><span>付费反作弊</span></div>
-                            </div>
-                        </article>
-
-                        <article class="manifesto-frame">
-                            <div class="manifesto-frame__copy">
-                                <span class="manifesto-frame__kicker">02 / Machines &amp; Power</span>
-                                <h2>给工程<br><span>足够空间。</span></h2>
-                            </div>
-                            <div class="manifesto-card">
-                                <span class="manifesto-card__label"><span>World Rule 02</span><span>Redstone</span></span>
-                                <strong>机器可以真正运转起来。</strong>
-                                <p>更自由的红石环境与高性能硬件，为大型工程、生电机器和复杂协作留下余量。</p>
-                                <div class="manifesto-card__tags"><span>红石自由</span><span>i9-14900K</span></div>
-                            </div>
-                        </article>
-
-                        <article class="manifesto-frame">
-                            <div class="manifesto-frame__copy">
-                                <span class="manifesto-frame__kicker">03 / Stable  &amp; ⭕️💰 </span>
-                                <h2>稳定运行<br><span>稳定⭕️💰</span></h2>
-                            </div>
-                            <div class="manifesto-card">
-                                <span class="manifesto-card__label"><span>World Rule 03</span><span>Stable</span></span>
-                                <strong>玩家与💰一起留下来。</strong>
-                                <p>友好社区、持续维护与内容更新，都需要<a href="zanzhu.html">⭕️💰。</a></p>
-                                <div class="manifesto-card__tags"><span>友好社区</span><span>持续更新</span></div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="manifesto__progress" aria-hidden="true"><span class="manifesto__progress-fill"></span></div>
-                </div>
-            </section>
-
-            <section class="stats-strip" aria-label="服务器信息摘要">
-                <div class="stat-cell">
-                    <span>Server</span>
-                    <strong>mk000.cc</strong>
-                </div>
-                <div class="stat-cell">
-                    <span>Access</span>
-                    <strong>正版 + 审核</strong>
-                </div>
-                <div class="stat-cell">
-                    <span>Group</span>
-                    <strong>272175145</strong>
-                </div>
-                <div class="stat-cell">
-                    <span>Version</span>
-                    <strong>26.1.2</strong>
-                </div>
-            </section>
-
-            <div class="split-zone">
-                <section id="contact" class="contact-panel">
-                    <span class="section-kicker">Contact</span>
-                    <h2 class="panel-title">先进入审核群，再进入世界。</h2>
-                    <p class="panel-copy">联系方式很简单：加入明空生存审核群，按要求提交审核信息，等待管理员处理。</p>
-                    <div class="contact-actions">
-                        <button id="copy-qq" class="qq-button" onclick="window.location.href='https://qm.qq.com/q/GL4ohZpa4W'" type="button">
-                            <i data-lucide="messages-square"></i>
-                            <span class="qq-button-label">审核 QQ 群<strong>272175145</strong></span>
-                        </button>
-                        <div class="contact-links">
-                            <a href="https://docs.qq.com/form/page/DWEVvZVVOc3RqZ21Z" target="_blank" rel="noreferrer" class="metro-button dark">
-                                <i data-lucide="file-text"></i>
-                                审核表
-                            </a>
-                            <a href="https://docs.qq.com/aio/p/scpnbjs91m3kiju?p=ek72GuqMBlX2y00Ms5DCCx" target="_blank" rel="noreferrer" class="metro-button">
-                                <i data-lucide="scroll-text"></i>
-                                服规
-                            </a>
+                            <p><a class="btn btn-small" href="dh.html#MK-UPDATE">Learn More</a></p>
                         </div>
                     </div>
-                    <p class="panel-copy">明空生存审核群 | 26.1.2</p>
-                </section>
-
-                <section id="join" class="join-panel">
-                    <div id="join-tutorial-app" aria-label="加入服务器教程"></div>
-                </section>
+                </div>
             </div>
-        </main>
+        </section>
 
-        <footer class="site-footer">
+        <section id="manifesto" class="section">
+            <span class="section-kicker">Mingkong Manifesto</span>
+            <h2 class="section-title">长期生存线</h2>
+
+            <div class="row-fluid">
+                <div class="span4">
+                    <div class="manifesto-card">
+                        <div class="well">
+                            <span class="label label-info">World Rule 01</span>
+                            <h3>先筛选<br>同行的人。</h3>
+                        </div>
+                        <div class="box-inner">
+                            <p><strong>门槛用来保护创造。</strong></p>
+                            <p>正版审核与公平秩序，付费反作弊，吓到了吧。</p>
+                            <p class="tag-list"><span class="label">正版审核</span><span class="label">付费反作弊</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="span4">
+                    <div class="manifesto-card">
+                        <div class="well">
+                            <span class="label label-info">World Rule 02</span>
+                            <h3>给工程<br>足够空间。</h3>
+                        </div>
+                        <div class="box-inner">
+                            <p><strong>机器可以真正运转起来。</strong></p>
+                            <p>更自由的红石环境与高性能硬件，为大型工程、生电机器和复杂协作留下余量。</p>
+                            <p class="tag-list"><span class="label">红石自由</span><span class="label">i9-14900K</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="span4">
+                    <div class="manifesto-card">
+                        <div class="well">
+                            <span class="label label-info">World Rule 03</span>
+                            <h3>稳定运行<br>稳定⭕️💰</h3>
+                        </div>
+                        <div class="box-inner">
+                            <p><strong>玩家与💰一起留下来。</strong></p>
+                            <p>友好社区、持续维护与内容更新，都需要<a href="zanzhu.html">⭕️💰。</a></p>
+                            <p class="tag-list"><span class="label">友好社区</span><span class="label">持续更新</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row-fluid section">
+            <section id="contact" class="span6">
+                <div class="contact-box">
+                    <div class="box-inner">
+                        <span class="section-kicker">Contact</span>
+                        <h2>先进入审核群，再进入世界。</h2>
+                        <p>联系方式很简单：加入明空生存审核群，按要求提交审核信息，等待管理员处理。</p>
+                        <p class="contact-actions">
+                            <a class="btn btn-primary btn-large" href="https://qm.qq.com/q/GL4ohZpa4W">审核 QQ 群 272175145</a>
+                            <a class="btn btn-large" href="https://docs.qq.com/form/page/DWEVvZVVOc3RqZ21Z" target="_blank" rel="noreferrer">审核表</a>
+                            <a class="btn btn-large" href="https://docs.qq.com/aio/p/scpnbjs91m3kiju?p=ek72GuqMBlX2y00Ms5DCCx" target="_blank" rel="noreferrer">服规</a>
+                        </p>
+                        <p class="muted">明空生存审核群 | 26.1.2</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="join" class="span6">
+                <div class="contact-box">
+                    <div class="box-inner">
+                        <span class="section-kicker">Join</span>
+                        <h2>这样加入明空。</h2>
+                        <ol class="join-steps">
+                            <li>打开 Minecraft: Java Edition。</li>
+                            <li>进入“多人游戏”。</li>
+                            <li>点击“添加服务器”。</li>
+                            <li>服务器名称填写 <strong>mingkongtown</strong>，服务器地址填写 <code>mk000.cc</code>。</li>
+                            <li>保存后选择服务器，然后加入。</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
             <p>&copy; 2026 明空生存/mkse. 保留所有权利。</p>
-            <div class="footer-links">
-                <a href="ys.html">隐私政策</a>
-                <a href="zanzhu.html">赞助我们</a>
-            </div>
+            <p><a href="ys.html">隐私政策</a><a href="zanzhu.html">赞助我们</a></p>
         </footer>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-
-            const heroTitle = document.querySelector(".hero-title");
-            if (heroTitle) {
-                const title = heroTitle.textContent.trim();
-                const characters = document.createDocumentFragment();
-                heroTitle.setAttribute("aria-label", title);
-                heroTitle.textContent = "";
-                Array.from(title).forEach(character => {
-                    const characterElement = document.createElement("span");
-                    characterElement.className = "hero-title-char";
-                    characterElement.setAttribute("aria-hidden", "true");
-                    characterElement.textContent = character;
-                    characters.appendChild(characterElement);
-                });
-                heroTitle.appendChild(characters);
-            }
-
-            const navbar = document.getElementById("navbar");
-            const navToggle = document.getElementById("nav-toggle");
-            const navMobileMenu = document.getElementById("nav-mobile-menu");
-            const navToggleIcon = document.getElementById("nav-toggle-icon");
-            const copyButton = document.getElementById("copy-ip");
-            const refreshButton = document.getElementById("refresh-status");
-            const qqButton = document.getElementById("copy-qq");
-            const statusMount = document.getElementById("server-status-app");
-            const fallbackHistory = [];
-            const serverApiUrls = [
+        (function () {
+            var address = "mk000.cc";
+            var apiUrls = [
                 "https://api.mcsrvstat.us/3/mk000.cc",
                 "https://api.mcsrvstat.us/2/mk000.cc"
             ];
-            const statusCacheKey = "mingkong-server-status";
-            const statusRefreshInterval = 60000;
-            let mobileMenuOpen = false;
 
-            function setMobileMenu(open) {
-                if (open) {
-                    navMobileMenu.style.setProperty("--mobile-menu-height", `${navMobileMenu.scrollHeight}px`);
-                }
-                mobileMenuOpen = open;
-                navMobileMenu.classList.toggle("open", open);
-                navbar.classList.toggle("menu-open", open);
-                document.body.classList.toggle("menu-open", open);
-                navToggle.setAttribute("aria-expanded", open);
-                navToggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
-                navMobileMenu.setAttribute("aria-hidden", String(!open));
-                navMobileMenu.inert = !open;
-                navToggleIcon.classList.toggle("bi-list", !open);
-                navToggleIcon.classList.toggle("bi-x-lg", open);
+            function byId(id) {
+                return document.getElementById(id);
             }
 
-            function sanitizeFallbackMotd(lines) {
-                if (!Array.isArray(lines) || lines.length === 0) return "暂无 MOTD";
-
-                const template = document.createElement("template");
-                template.innerHTML = lines.join("<br>");
-                const output = document.createElement("div");
-
-                function cleanNode(node) {
-                    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent || "");
-                    if (node.nodeType !== Node.ELEMENT_NODE) return document.createTextNode("");
-                    if (node.tagName === "BR") return document.createElement("br");
-
-                    if (node.tagName === "SPAN") {
-                        const span = document.createElement("span");
-                        if (node.style.color) span.style.color = node.style.color;
-                        if (node.style.backgroundColor) span.style.backgroundColor = node.style.backgroundColor;
-                        node.childNodes.forEach(child => span.appendChild(cleanNode(child)));
-                        return span;
-                    }
-
-                    const fragment = document.createDocumentFragment();
-                    node.childNodes.forEach(child => fragment.appendChild(cleanNode(child)));
-                    return fragment;
+            function setText(id, value) {
+                var element = byId(id);
+                if (element) {
+                    element.textContent = value;
                 }
-
-                template.content.childNodes.forEach(node => output.appendChild(cleanNode(node)));
-                return output.innerHTML || "暂无 MOTD";
-            }
-
-            function fallbackTimeLabel() {
-                return new Date().toLocaleTimeString("zh-CN", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: false
-                });
             }
 
             function readNumber(value) {
-                if (value === null || value === undefined || value === "") return null;
-
-                if (typeof value === "object") {
-                    return readNumber(value.online ?? value.current ?? value.count ?? value.value ?? null);
+                if (value === null || value === undefined || value === "") {
+                    return null;
                 }
+                if (typeof value === "object") {
+                    return readNumber(value.online || value.current || value.count || value.value || null);
+                }
+                var number = Number(value);
+                return isFinite(number) ? number : null;
+            }
 
-                const number = Number(value);
-                return Number.isFinite(number) ? number : null;
+            function firstNumber(values) {
+                var i;
+                var number;
+                for (i = 0; i < values.length; i += 1) {
+                    number = readNumber(values[i]);
+                    if (number !== null) {
+                        return number;
+                    }
+                }
+                return null;
             }
 
             function getPlayerStats(data) {
-                const playerSources = [
-                    data?.players,
-                    data?.data?.players,
-                    data?.result?.players,
-                    data?.status?.players
-                ].filter(Boolean);
-                const onlineCandidates = [
-                    ...playerSources.flatMap(players => [
-                        players?.online,
-                        players?.current,
-                        players?.count,
-                        players?.now,
-                        players?.online_count,
-                        Array.isArray(players) ? players.length : null,
-                        Array.isArray(players?.list) ? players.list.length : null,
-                        Array.isArray(players?.sample) ? players.sample.length : null
-                    ]),
-                    data?.online_players,
-                    data?.onlinePlayers,
-                    data?.players_online,
-                    data?.playerCount,
-                    data?.player_count,
-                    data?.data?.online_players,
-                    data?.data?.onlinePlayers,
-                    data?.result?.online_players,
-                    data?.status?.online_players
-                ];
-                const maxCandidates = [
-                    ...playerSources.flatMap(players => [
-                        players?.max,
-                        players?.maximum,
-                        players?.limit,
-                        players?.max_players
-                    ]),
-                    data?.max_players,
-                    data?.maxPlayers,
-                    data?.playerLimit,
-                    data?.player_limit,
-                    data?.data?.max_players,
-                    data?.data?.maxPlayers,
-                    data?.result?.max_players,
-                    data?.status?.max_players
-                ];
-                const online = onlineCandidates.map(readNumber).find(value => value !== null);
-                const max = maxCandidates.map(readNumber).find(value => value !== null);
-
+                var players = data && data.players ? data.players : {};
+                var online = firstNumber([
+                    players.online,
+                    players.current,
+                    players.count,
+                    players.now,
+                    players.online_count,
+                    Array.isArray(players.sample) ? players.sample.length : null,
+                    Array.isArray(players.list) ? players.list.length : null,
+                    data.online_players,
+                    data.onlinePlayers,
+                    data.players_online,
+                    data.playerCount,
+                    data.player_count
+                ]);
+                var max = firstNumber([
+                    players.max,
+                    players.maximum,
+                    players.limit,
+                    players.max_players,
+                    data.max_players,
+                    data.maxPlayers,
+                    data.playerLimit,
+                    data.player_limit
+                ]);
                 return {
-                    online,
-                    max,
-                    hasOnlineCount: online !== undefined,
-                    hasMaxCount: max !== undefined
+                    online: online,
+                    max: max,
+                    hasOnline: online !== null,
+                    hasMax: max !== null
                 };
             }
 
-            function getServerVersion(data) {
-                const version = data?.version;
-
-                if (typeof version === "string" || typeof version === "number") return String(version);
+            function getVersion(data) {
+                var version = data && data.version;
+                if (typeof version === "string" || typeof version === "number") {
+                    return String(version);
+                }
                 if (version && typeof version === "object") {
-                    return version.name_clean || version.name || version.clean || version.name_raw || version.raw || "未知版本";
+                    return version.name_clean || version.name || version.clean || version.raw || "未知版本";
                 }
-
-                return data?.protocol?.name || "未知版本";
+                return data && data.protocol && data.protocol.name ? data.protocol.name : "未知版本";
             }
 
-            function drawFallbackChart(maxPlayers) {
-                const line = document.getElementById("fallback-chart-line");
-                const area = document.getElementById("fallback-chart-area");
-                const dots = document.getElementById("fallback-chart-dots");
-                if (!line || !area || !dots) return;
+            function getMotd(data) {
+                var motd = data && data.motd ? data.motd : {};
+                if (motd.clean instanceof Array) {
+                    return motd.clean.join(" / ");
+                }
+                if (typeof motd.clean === "string") {
+                    return motd.clean;
+                }
+                if (motd.raw instanceof Array) {
+                    return motd.raw.join(" / ");
+                }
+                if (typeof motd.raw === "string") {
+                    return motd.raw;
+                }
+                return "暂无 MOTD";
+            }
 
-                const width = 620;
-                const height = 150;
-                const padding = 12;
-                const maxValue = Math.max(maxPlayers || 0, ...fallbackHistory.map(point => point.online), 1);
-                const points = fallbackHistory.length ? fallbackHistory : [{ online: 0, label: "--:--" }];
-                const displayPoints = points.length === 1 ? [points[0], points[0]] : points;
-                const coords = displayPoints.map((point, index) => ({
-                    x: padding + (index / (displayPoints.length - 1)) * (width - padding * 2),
-                    y: height - padding - (point.online / maxValue) * (height - padding * 2)
-                }));
-                const path = coords.map((point, index) => `${index ? "L" : "M"} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(" ");
+            function timeLabel() {
+                var now = new Date();
+                var pad = function (value) {
+                    return value < 10 ? "0" + value : String(value);
+                };
+                return pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+            }
 
-                line.setAttribute("d", path);
-                area.setAttribute("d", `${path} L ${coords[coords.length - 1].x.toFixed(2)} ${height - padding} L ${coords[0].x.toFixed(2)} ${height - padding} Z`);
-                dots.replaceChildren(...coords.map((point, index) => {
-                    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                    dot.setAttribute("class", "chart-dot");
-                    dot.setAttribute("cx", point.x);
-                    dot.setAttribute("cy", point.y);
-                    dot.setAttribute("r", index === coords.length - 1 ? "6" : "4");
-                    return dot;
-                }));
-
-                if (typeof window.mingkongAnimateChart === "function" && !prefersReducedMotion) {
-                    window.mingkongAnimateChart(line, Array.from(dots.children));
-                } else if (window.gsap && !prefersReducedMotion) {
-                    const length = line.getTotalLength();
-                    gsap.fromTo(line, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 0.7, ease: "power3.out" });
-                    gsap.from(dots.children, { scale: 0, transformOrigin: "center", stagger: 0.025, duration: 0.28, ease: "back.out(2)" });
+            function setLabelClass(id, className) {
+                var element = byId(id);
+                if (element) {
+                    element.className = className;
                 }
             }
 
-            function renderFallbackStatus(data) {
-                if (!statusMount) return;
+            function renderStatus(data) {
+                var stats = getPlayerStats(data || {});
+                var online = data && (data.online === false || data.online === "false" ? false : data.online === true || data.online === "true" || stats.hasOnline);
+                var onlineText = stats.hasOnline ? String(stats.online) : "—";
+                var maxText = stats.hasMax ? String(stats.max) : "未公开";
+                var percent = stats.hasOnline && stats.hasMax && stats.max > 0 ? Math.min(100, Math.round(stats.online / stats.max * 100)) : 18;
+                var icon = byId("server-icon");
+                var img;
 
-                const playerStats = getPlayerStats(data);
-                const online = data?.online === false || data?.online === "false"
-                    ? false
-                    : data?.online === true || data?.online === "true" || playerStats.hasOnlineCount;
-                const onlinePlayers = playerStats.online ?? 0;
-                const maxPlayers = playerStats.max ?? 0;
-                const onlineText = playerStats.hasOnlineCount ? String(onlinePlayers) : "—";
-                const maxText = playerStats.hasMaxCount ? String(maxPlayers) : "未公开";
-                const version = getServerVersion(data);
-                const updatedAt = fallbackTimeLabel();
-                const situation = online ? "在线" : "服务器离线";
-                const statusText = online
-                    ? playerStats.hasOnlineCount ? `在线玩家 ${onlineText} / ${maxText}` : "服务器未公开玩家人数"
-                    : "服务器离线";
-                const iconBox = statusMount.querySelector(".mc-server-icon");
-                const motd = statusMount.querySelector(".mc-motd");
-                const animatedValues = [
-                    document.getElementById("fallback-card-version"),
-                    document.getElementById("fallback-metric-players"),
-                    document.getElementById("fallback-metric-situation"),
-                    document.getElementById("fallback-metric-version")
-                ].filter(Boolean);
+                if (icon && data && typeof data.icon === "string" && data.icon) {
+                    img = document.createElement("img");
+                    img.src = data.icon;
+                    img.alt = "服务器图标";
+                    icon.innerHTML = "";
+                    icon.appendChild(img);
+                }
 
-                if (iconBox) {
-                    if (typeof data?.icon === "string" && data.icon) {
-                        const image = document.createElement("img");
-                        image.src = data.icon;
-                        image.alt = "服务器图标";
-                        iconBox.replaceChildren(image);
-                    } else {
-                        const icon = document.createElement("i");
-                        icon.setAttribute("data-lucide", "server");
-                        iconBox.replaceChildren(icon);
+                setText("status-version", getVersion(data || {}));
+                setText("status-motd", getMotd(data || {}));
+                setText("players-count", onlineText + " / " + maxText);
+                setText("updated-time", timeLabel());
+                setText("navbar-status", online && stats.hasOnline ? stats.online + " 人在线" : "-- 人在线");
+                setText("navbar-label", online ? "在线" : "离线");
+                setText("serverStatus", online ? "在线" : "服务器离线");
+                setLabelClass("navbar-label", online ? "label label-success" : "label label-important");
+                setLabelClass("serverStatus", online ? "label label-success" : "label label-important");
+
+                var progress = byId("player-progress");
+                if (progress) {
+                    progress.style.width = percent + "%";
+                    progress.className = online ? "bar bar-success" : "bar bar-danger";
+                }
+            }
+
+            function setUnknown(message) {
+                setText("updated-time", timeLabel());
+                setText("navbar-status", "-- 人在线");
+                setText("navbar-label", "未知");
+                setText("serverStatus", message || "状态未知");
+                setLabelClass("navbar-label", "label");
+                setLabelClass("serverStatus", "label");
+                var progress = byId("player-progress");
+                if (progress) {
+                    progress.style.width = "10%";
+                    progress.className = "bar";
+                }
+            }
+
+            function refreshStatus() {
+                var index = 0;
+                var tryNext = function () {
+                    if (!window.fetch || index >= apiUrls.length) {
+                        setUnknown("暂时无法连接状态接口");
+                        return;
                     }
-                }
-                updateNavbarStatus({
-                    online,
-                    onlinePlayers,
-                    hasOnlineCount: playerStats.hasOnlineCount,
-                    icon: data?.icon
-                });
-                if (motd) motd.innerHTML = sanitizeFallbackMotd(data?.motd?.html);
-                document.getElementById("fallback-card-version").textContent = version;
-                document.getElementById("fallback-metric-players").textContent = `${onlineText} / ${maxText}`;
-                document.getElementById("fallback-metric-situation").textContent = situation;
-                document.getElementById("fallback-metric-situation").className = `metric-value ${online ? "online" : "offline"}`;
-                document.getElementById("serverStatus").textContent = statusText;
-                document.getElementById("fallback-metric-version").textContent = version;
-                document.getElementById("fallback-metric-time").textContent = updatedAt;
-                document.getElementById("fallback-chart-label").textContent = `${updatedAt} 更新`;
-
-                fallbackHistory.push({ online: onlinePlayers, label: updatedAt });
-                if (fallbackHistory.length > 24) fallbackHistory.shift();
-                drawFallbackChart(maxPlayers);
-
-                try {
-                    window.sessionStorage.setItem(statusCacheKey, JSON.stringify(data));
-                } catch (error) {
-                    console.warn("服务器状态缓存不可用。", error);
-                }
-
-                if (window.lucide) window.lucide.createIcons();
-                if (typeof window.mingkongAnimateStatus === "function" && !prefersReducedMotion) {
-                    window.mingkongAnimateStatus(animatedValues);
-                } else if (window.gsap && !prefersReducedMotion) {
-                    gsap.fromTo(animatedValues, { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04, duration: 0.42, ease: "power3.out" });
-                }
-            }
-
-            function updateNavbarStatus({ online, onlinePlayers, hasOnlineCount, icon }) {
-                const navBrandIcon = document.getElementById("nav-brand-icon");
-                const navServerStatus = document.getElementById("nav-server-status");
-                const navServerPlayers = document.getElementById("nav-server-players");
-
-                if (navBrandIcon && typeof icon === "string" && icon) {
-                    const currentImage = navBrandIcon.querySelector("img");
-                    if (!currentImage || currentImage.src !== icon) {
-                        const image = document.createElement("img");
-                        image.src = icon;
-                        image.alt = "";
-                        navBrandIcon.replaceChildren(image);
-                    }
-                }
-
-                if (navServerStatus) {
-                    navServerStatus.classList.toggle("is-online", online);
-                    navServerStatus.classList.toggle("is-offline", !online);
-                    navServerStatus.setAttribute("aria-label", online ? "服务器在线" : "服务器离线");
-                }
-                if (navServerPlayers) {
-                    navServerPlayers.textContent = online && hasOnlineCount ? `${onlinePlayers} 人在线` : "-- 人在线";
-                }
-            }
-
-            function setNavbarStatusUnknown() {
-                const navServerStatus = document.getElementById("nav-server-status");
-                const navServerPlayers = document.getElementById("nav-server-players");
-
-                if (navServerStatus) {
-                    navServerStatus.classList.remove("is-online", "is-offline");
-                    navServerStatus.setAttribute("aria-label", "服务器状态未知");
-                }
-                if (navServerPlayers) navServerPlayers.textContent = "-- 人在线";
-            }
-
-            async function updateFallbackStatus() {
-                let payload = null;
-                let requestError = null;
-
-                for (const apiUrl of serverApiUrls) {
-                    const controller = new AbortController();
-                    const timeout = window.setTimeout(() => controller.abort(), 10000);
-
-                    try {
-                        const response = await fetch(apiUrl, {
-                            cache: "no-store",
-                            headers: { Accept: "application/json" },
-                            signal: controller.signal
+                    fetch(apiUrls[index] + "?t=" + Date.now(), { cache: "no-store" })
+                        .then(function (response) {
+                            if (!response.ok) {
+                                throw new Error("HTTP " + response.status);
+                            }
+                            return response.json();
+                        })
+                        .then(renderStatus)
+                        .catch(function () {
+                            index += 1;
+                            tryNext();
                         });
-                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                        const candidate = await response.json();
-                        if (!payload) payload = candidate;
-                        if (getPlayerStats(candidate).hasOnlineCount) {
-                            payload = candidate;
-                            break;
-                        }
-                    } catch (error) {
-                        requestError = error;
-                    } finally {
-                        window.clearTimeout(timeout);
+                };
+                setText("serverStatus", "正在检测");
+                setLabelClass("serverStatus", "label label-info");
+                tryNext();
+            }
+
+            function copyAddress() {
+                var button = byId("copy-ip");
+                var done = function () {
+                    if (!button) {
+                        return;
                     }
-                }
+                    button.textContent = "已复制";
+                    window.setTimeout(function () {
+                        button.textContent = "复制域名";
+                    }, 1400);
+                };
 
-                if (payload) {
-                    renderFallbackStatus(payload);
-                    return;
-                }
-
-                const situation = document.getElementById("fallback-metric-situation");
-                const status = document.getElementById("serverStatus");
-                const updated = document.getElementById("fallback-metric-time");
-                if (situation) {
-                    situation.textContent = "状态未知";
-                    situation.className = "metric-value offline";
-                }
-                if (status) status.textContent = requestError?.name === "AbortError" ? "状态接口响应超时" : "暂时无法连接状态接口";
-                if (updated) updated.textContent = fallbackTimeLabel();
-                setNavbarStatusUnknown();
-                console.warn("服务器状态更新失败。", requestError);
-            }
-
-            async function fetchServerStatus() {
-                if (typeof window.mingkongRefreshStatus === "function") {
-                    await window.mingkongRefreshStatus();
-                }
-            }
-
-            window.mingkongRefreshStatus = updateFallbackStatus;
-            window.mingkongStatusTimer = window.setInterval(updateFallbackStatus, statusRefreshInterval);
-
-            try {
-                const cachedStatus = window.sessionStorage.getItem(statusCacheKey);
-                if (cachedStatus) renderFallbackStatus(JSON.parse(cachedStatus));
-            } catch (error) {
-                console.warn("服务器状态缓存读取失败。", error);
-            }
-
-            async function copyToClipboard(value) {
                 if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(value);
+                    navigator.clipboard.writeText(address).then(done, function () {
+                        if (button) {
+                            button.textContent = "手动复制";
+                        }
+                    });
                     return;
                 }
 
-                const helper = document.createElement("textarea");
-                helper.value = value;
+                var helper = document.createElement("textarea");
+                helper.value = address;
                 helper.setAttribute("readonly", "");
                 helper.style.position = "fixed";
                 helper.style.left = "-9999px";
                 document.body.appendChild(helper);
                 helper.select();
-                document.execCommand("copy");
-                helper.remove();
-            }
-
-            async function copyText() {
-                const textToCopy = document.getElementById("serverIP")?.textContent.trim() || "mk000.cc";
-
                 try {
-                    await copyToClipboard(textToCopy);
-
-                    copyButton.innerHTML = '<i data-lucide="check"></i> 已复制';
-                    if (window.lucide) lucide.createIcons();
-                    if (window.gsap) {
-                        gsap.fromTo(copyButton, { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "back.out(4)" });
-                    }
-                    window.setTimeout(() => {
-                        copyButton.innerHTML = '<i data-lucide="copy"></i> 复制域名';
-                        if (window.lucide) lucide.createIcons();
-                    }, 1400);
+                    document.execCommand("copy");
+                    done();
                 } catch (error) {
-                    copyButton.innerHTML = '<i data-lucide="alert-triangle"></i> 手动复制';
-                    if (window.lucide) lucide.createIcons();
+                    if (button) {
+                        button.textContent = "手动复制";
+                    }
                 }
+                document.body.removeChild(helper);
             }
 
-            async function copyQQ() {
-                const status = qqButton.querySelector(".qq-button-status");
-
-                try {
-                    await copyToClipboard("272175145");
-                    status.textContent = "已复制";
-                    if (window.gsap) {
-                        gsap.fromTo(qqButton, { scale: 1.03 }, { scale: 1, duration: 0.32, ease: "back.out(3)" });
-                    }
-                    window.setTimeout(() => {
-                        status.textContent = "点击复制";
-                    }, 1400);
-                } catch (error) {
-                    status.textContent = "手动复制";
-                }
+            var copyButton = byId("copy-ip");
+            var refreshButton = byId("refresh-status");
+            if (copyButton) {
+                copyButton.onclick = copyAddress;
             }
-
-            navToggle.addEventListener("click", () => setMobileMenu(!mobileMenuOpen));
-            navMobileMenu.querySelectorAll(".nav-link").forEach(link => {
-                link.addEventListener("click", () => setMobileMenu(false));
-            });
-
-            refreshButton.addEventListener("click", fetchServerStatus);
-            copyButton.addEventListener("click", copyText);
-            qqButton.addEventListener("click", copyQQ);
-
-            document.addEventListener("keydown", event => {
-                if (event.key === "Escape" && mobileMenuOpen) setMobileMenu(false);
-            });
-
-            window.addEventListener("resize", () => {
-                if (window.innerWidth > 760 && mobileMenuOpen) setMobileMenu(false);
-            });
-
-            let lastScrollTop = 0;
-            window.addEventListener("scroll", () => {
-                if (mobileMenuOpen) return;
-
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                navbar.style.transform = scrollTop > lastScrollTop && scrollTop > navbar.offsetHeight ? "translateY(-100%)" : "translateY(0)";
-                lastScrollTop = Math.max(scrollTop, 0);
-            }, false);
-
-            const sections = document.querySelectorAll("section[id]");
-            const navLinks = document.querySelectorAll(".nav-link");
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-
-                    navLinks.forEach(link => {
-                        const href = link.getAttribute("href");
-                        link.classList.toggle("active", href && href.slice(1) === entry.target.id);
-                    });
-                });
-            }, { rootMargin: "-45% 0px -50% 0px" });
-
-            sections.forEach(section => observer.observe(section));
-
-            fetchServerStatus();
-
-            if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
-                gsap.registerPlugin(ScrollTrigger);
-
-                const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-                if (window.innerWidth > 760) {
-                    intro.from(".metro-nav", { yPercent: -100, duration: 0.75 });
-                }
-                intro
-                    .from(".hero-orbit--one", { scale: 0, rotation: -135, duration: 0.8, ease: "back.out(1.6)" }, window.innerWidth > 760 ? "-=0.28" : 0)
-                    .from(".hero-orbit--two, .hero-pixel-field span", { scale: 0, stagger: 0.035, duration: 0.42, ease: "back.out(2.2)" }, "-=0.46")
-                    .from(".hero-title-char", { yPercent: 145, rotation: 18, scale: 0.55, opacity: 0, stagger: 0.055, duration: 0.76, ease: "back.out(1.75)" }, "-=0.2")
-                    .from(".hero-reveal:not(.status-stage-shell)", { y: 46, opacity: 0, stagger: 0.08, duration: 0.72 }, "-=0.46")
-                    .from(".status-stage-shell", { x: 140, y: 42, rotation: 8, clipPath: "inset(0 100% 0 0)", duration: 1.02, ease: "back.out(1.2)" }, "-=0.74")
-                    .from(".mc-server-card, .status-chart-card, .metric-cell", { y: 32, opacity: 0, stagger: 0.08, duration: 0.5 }, "-=0.56");
-
-                const tickerTrack = document.querySelector(".ticker-track");
-                if (tickerTrack) {
-                    tickerTrack.classList.add("is-gsap-animated");
-                    gsap.to(tickerTrack, { xPercent: -50, duration: 18, repeat: -1, ease: "none" });
-                }
-
-                gsap.to(".hero-orbit--one", {
-                    rotation: 160,
-                    yPercent: 28,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: ".hero",
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: 1
-                    }
-                });
-
-                gsap.to(".hero-orbit--two", {
-                    yPercent: -38,
-                    rotation: -80,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: ".hero",
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: 1.25
-                    }
-                });
-
-                gsap.utils.toArray(".advantage-visual").forEach((visual, index) => {
-                    gsap.fromTo(visual,
-                        { xPercent: index % 2 ? 12 : -12 },
-                        {
-                            xPercent: index % 2 ? -8 : 8,
-                            ease: "none",
-                            scrollTrigger: {
-                                trigger: visual.closest(".feature-grid"),
-                                start: "top bottom",
-                                end: "bottom top",
-                                scrub: 1 + index * 0.08
-                            }
-                        }
-                    );
-                });
-
-                gsap.from(".section-head", {
-                    y: 110,
-                    rotation: -4,
-                    opacity: 0,
-                    duration: 0.92,
-                    ease: "back.out(1.25)",
-                    scrollTrigger: {
-                        trigger: ".section-head",
-                        start: "top 82%"
-                    }
-                });
-
-                gsap.from(".feature-tile", {
-                    y: 180,
-                    rotation: index => [-10, 8, -6, 7, -4, 5][index],
-                    clipPath: "inset(100% 0 0 0)",
-                    scale: 0.82,
-                    opacity: 0,
-                    stagger: 0.1,
-                    duration: 1.05,
-                    ease: "power4.out",
-                    scrollTrigger: {
-                        trigger: ".feature-grid",
-                        start: "top 80%"
-                    }
-                });
-
-                const manifestoMedia = gsap.matchMedia();
-                manifestoMedia.add("(min-width: 761px)", () => {
-                    const manifestoFrames = gsap.utils.toArray(".manifesto-frame");
-                    const manifestoPhases = gsap.utils.toArray(".manifesto__phase-current span");
-                    const manifestoTimeline = gsap.timeline({
-                        defaults: { ease: "power3.inOut" },
-                        scrollTrigger: {
-                            trigger: ".manifesto",
-                            start: "top top",
-                            end: "+=240%",
-                            pin: true,
-                            scrub: 1,
-                            anticipatePin: 1
-                        }
-                    });
-
-                    gsap.set(manifestoFrames.slice(1), { autoAlpha: 0 });
-                    gsap.set(manifestoPhases.slice(1), { autoAlpha: 0 });
-
-                    manifestoTimeline
-                        .from(".manifesto-frame:first-child .manifesto-frame__copy", { scale: 0.38, rotation: -9, xPercent: -16, duration: 0.75, ease: "back.out(1.45)" }, 0)
-                        .from(".manifesto-frame:first-child .manifesto-card", { xPercent: 75, rotation: 8, opacity: 0, duration: 0.7, ease: "back.out(1.35)" }, 0.08)
-                        .from(".manifesto__topline", { yPercent: -160, duration: 0.45 }, 0)
-                        .to(".manifesto__ghost", { xPercent: -10, rotation: -3, duration: 2.8, ease: "none" }, 0)
-                        .to(".manifesto__progress-fill", { scaleX: 0.34, duration: 0.9, ease: "none" }, 0)
-                        .to(manifestoFrames[0], { yPercent: -18, scale: 1.08, autoAlpha: 0, duration: 0.42 }, 0.92)
-                        .to(manifestoPhases[0], { yPercent: -110, autoAlpha: 0, duration: 0.26 }, 0.96)
-                        .fromTo(manifestoPhases[1], { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.26 }, 1.08)
-                        .fromTo(manifestoFrames[1], { yPercent: 34, rotation: 5, scale: 0.72, autoAlpha: 0 }, { yPercent: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 0.55 }, 1.02)
-                        .to(".manifesto__progress-fill", { scaleX: 0.67, duration: 0.9, ease: "none" }, 0.92)
-                        .to(manifestoFrames[1], { xPercent: 14, rotation: -4, scale: 1.08, autoAlpha: 0, duration: 0.42 }, 1.94)
-                        .to(manifestoPhases[1], { yPercent: -110, autoAlpha: 0, duration: 0.26 }, 1.98)
-                        .fromTo(manifestoPhases[2], { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.26 }, 2.1)
-                        .fromTo(manifestoFrames[2], { xPercent: -30, rotation: -5, scale: 0.72, autoAlpha: 0 }, { xPercent: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 0.55 }, 2.04)
-                        .to(".manifesto__progress-fill", { scaleX: 1, duration: 0.86, ease: "none" }, 1.94)
-                        .to(".manifesto-frame:last-child h2 span", { xPercent: 9, scale: 1.08, duration: 0.52 }, 2.48)
-                        .to(".manifesto-frame:last-child .manifesto-card", { yPercent: -5, rotation: -2, duration: 0.52 }, 2.48);
-                });
-
-                manifestoMedia.add("(max-width: 760px)", () => {
-                    gsap.utils.toArray(".manifesto-frame").forEach((frame, index) => {
-                        gsap.from(frame.children, {
-                            y: 72,
-                            rotation: index % 2 ? 3 : -3,
-                            opacity: 0,
-                            stagger: 0.1,
-                            duration: 0.72,
-                            ease: "back.out(1.25)",
-                            scrollTrigger: { trigger: frame, start: "top 84%" }
-                        });
-                    });
-                });
-
-                gsap.to(".verified-scan", {
-                    y: 102,
-                    duration: 1.15,
-                    repeat: -1,
-                    repeatDelay: 0.35,
-                    ease: "power2.inOut"
-                });
-
-                gsap.to(".redstone-node", {
-                    scale: 1.55,
-                    backgroundColor: "#3FFFF3",
-                    stagger: 0.13,
-                    duration: 0.28,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "power1.inOut"
-                });
-
-                gsap.to(".community-member", {
-                    y: -22,
-                    stagger: 0.1,
-                    duration: 0.42,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "power2.inOut"
-                });
-
-                gsap.fromTo(".stability-bar",
-                    { scaleY: 0.16 },
-                    {
-                        scaleY: 1,
-                        stagger: 0.09,
-                        duration: 0.62,
-                        repeat: -1,
-                        repeatDelay: 0.48,
-                        yoyo: true,
-                        ease: "power3.inOut"
-                    }
-                );
-
-                gsap.to(".fair-block.left", {
-                    xPercent: 42,
-                    duration: 1.1,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "power2.inOut"
-                });
-
-                gsap.to(".fair-block.right", {
-                    xPercent: -42,
-                    duration: 1.1,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "power2.inOut"
-                });
-
-                gsap.fromTo(".update-progress",
-                    { scaleX: 0.12 },
-                    {
-                        scaleX: 1,
-                        duration: 1.5,
-                        repeat: -1,
-                        repeatDelay: 0.42,
-                        ease: "power2.inOut"
-                    }
-                );
-
-                const updateCursor = document.querySelector(".update-cursor");
-                if (updateCursor) {
-                    gsap.to(updateCursor, {
-                        x: () => {
-                            const track = document.querySelector(".update-track");
-                            return Math.max((track ? track.clientWidth : 160) - 58, 70);
-                        },
-                        duration: 1.5,
-                        repeat: -1,
-                        repeatDelay: 0.42,
-                        ease: "power2.inOut"
-                    });
-                }
-
-                gsap.utils.toArray(".step, .contact-actions, .stat-cell").forEach((item, index) => {
-                    gsap.from(item, {
-                        scrollTrigger: {
-                            trigger: item,
-                            start: "top 86%"
-                        },
-                        xPercent: index % 2 ? 24 : -24,
-                        rotation: index % 2 ? 3 : -3,
-                        opacity: 0,
-                        duration: 0.82,
-                        ease: "back.out(1.15)"
-                    });
-                });
-
-                gsap.from(".contact-panel .section-kicker, .contact-panel .panel-title, .contact-panel .panel-copy, .join-panel .section-kicker, .join-panel .panel-title", {
-                    y: 72,
-                    rotation: index => index % 2 ? 3 : -3,
-                    opacity: 0,
-                    stagger: 0.1,
-                    duration: 0.82,
-                    ease: "back.out(1.3)",
-                    scrollTrigger: { trigger: ".split-zone", start: "top 78%" }
-                });
-
-                gsap.from(".site-footer > *", {
-                    y: 42,
-                    opacity: 0,
-                    stagger: 0.1,
-                    duration: 0.65,
-                    ease: "power3.out",
-                    scrollTrigger: { trigger: ".site-footer", start: "top 92%" }
-                });
-
+            if (refreshButton) {
+                refreshButton.onclick = refreshStatus;
             }
-        });
-    </script>
-    <script type="module">
-        const tutorialMount = document.getElementById("join-tutorial-app");
-
-        if (tutorialMount) {
-            function createTutorialFallback(mount) {
-                let running = true;
-                let cursorPosition = { x: 24, y: 24 };
-
-                mount.innerHTML = `
-                    <div class="join-tutorial">
-                        <p class="join-tutorial-heading"><strong>这样加入明空。</strong><span>Auto tutorial · Loop</span></p>
-                        <div class="mc-tutorial-screen">
-                            <div class="mc-tutorial-content"></div>
-                            <div class="mc-tutorial-cursor" aria-hidden="true">
-                                <svg viewBox="0 0 30 42"><path d="M3 2 L3 34 L11 26 L17 39 L23 36 L17 23 L28 23 Z" fill="#fff" stroke="#111" stroke-width="2.8" stroke-linejoin="miter" /></svg>
-                            </div>
-                        </div>
-                    </div>`;
-
-                const screen = mount.querySelector(".mc-tutorial-screen");
-                const content = mount.querySelector(".mc-tutorial-content");
-                const cursor = mount.querySelector(".mc-tutorial-cursor");
-                const pause = milliseconds => new Promise(resolve => window.setTimeout(resolve, milliseconds));
-                const nextFrame = () => new Promise(resolve => window.requestAnimationFrame(resolve));
-                const button = (label, key, extra = "") => `<button type="button" tabindex="-1" ${key ? `data-tutorial-target="${key}"` : ""} class="mc-button ${extra}">${label}</button>`;
-                const ping = "<span class=\"tutorial-ping\"><i></i><i></i><i></i></span>";
-
-                function render(stage, options = {}) {
-                    const { name = "", address = "", hasServer = false, selected = false, activeField = "" } = options;
-                    if (stage === "home") {
-                        content.innerHTML = `
-                            <h3 class="mc-screen-title">Minecraft: Java Edition</h3>
-                            <div class="mc-home-actions">
-                                ${button("单人游戏", "")}
-                                ${button("多人游戏", "multiplayer", "mc-button--wide")}
-                                ${button("选项…", "")}
-                            </div>
-                            <p class="mc-home-note">明空生存 · 加入教程演示</p>`;
-                    } else if (stage === "list") {
-                        const server = hasServer
-                            ? `<button type="button" tabindex="-1" data-tutorial-target="server" class="tutorial-server-card ${selected ? "is-selected" : ""}">
-                                <span class="tutorial-server-icon"></span><span class="tutorial-server-copy"><strong>mingkongtown</strong><span>mk.mingkongtown.top · 26.X</span></span>${ping}
-                            </button>`
-                            : "<div class=\"mc-list-empty\">还没有加入的服务器\n点击「添加服务器」开始</div>";
-                        content.innerHTML = `
-                            <h3 class="mc-screen-title">多人游戏</h3>
-                            <div class="mc-server-list">${server}</div>
-                            <div class="mc-list-controls">
-                                ${button("加入服务器", "join", `mc-button--join ${selected ? "" : "mc-button--disabled"}`)}
-                                ${button("直接连接", "", "mc-button--disabled")}
-                                ${button("添加服务器", "add", "mc-button--wide")}
-                            </div>
-                            <p class="mc-screen-footnote">${hasServer ? "选择 mingkongtown，然后加入服务器" : "服务器列表暂时为空"}</p>`;
-                    } else {
-                        content.innerHTML = `
-                            <h3 class="mc-screen-title">添加服务器</h3>
-                            <div class="mc-form">
-                                <label class="mc-field-label">服务器名称<span data-tutorial-target="name" class="mc-field-value ${activeField === "name" ? "is-active" : ""}"><span data-tutorial-value="name">${name}</span></span></label>
-                                <label class="mc-field-label">服务器地址<span data-tutorial-target="address" class="mc-field-value ${activeField === "address" ? "is-active" : ""}"><span data-tutorial-value="address">${address}</span></span></label>
-                                <div class="mc-form-actions">${button("完成", "done", "mc-button--join")}${button("取消", "", "mc-button--disabled")}</div>
-                            </div>`;
-                    }
-                    content.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 240, easing: "cubic-bezier(.22,1,.36,1)" });
-                }
-
-                function target(key) {
-                    return mount.querySelector(`[data-tutorial-target="${key}"]`);
-                }
-
-                async function moveTo(key) {
-                    await nextFrame();
-                    const element = target(key);
-                    if (!running || !element) return false;
-                    const screenRect = screen.getBoundingClientRect();
-                    const targetRect = element.getBoundingClientRect();
-                    const nextPosition = {
-                        x: targetRect.left - screenRect.left + targetRect.width * 0.5,
-                        y: targetRect.top - screenRect.top + targetRect.height * 0.5
-                    };
-                    cursor.animate([
-                        { transform: `translate(${cursorPosition.x}px, ${cursorPosition.y}px)` },
-                        { transform: `translate(${nextPosition.x}px, ${nextPosition.y}px)` }
-                    ], { duration: 460, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
-                    cursor.style.transform = `translate(${nextPosition.x}px, ${nextPosition.y}px)`;
-                    cursor.style.opacity = "1";
-                    cursorPosition = nextPosition;
-                    await pause(580);
-                    return running;
-                }
-
-                async function click(key) {
-                    if (!await moveTo(key)) return false;
-                    cursor.animate([
-                        { transform: `translate(${cursorPosition.x}px, ${cursorPosition.y}px) scale(1)` },
-                        { transform: `translate(${cursorPosition.x}px, ${cursorPosition.y}px) scale(.84)` },
-                        { transform: `translate(${cursorPosition.x}px, ${cursorPosition.y}px) scale(1)` }
-                    ], { duration: 190, easing: "ease-out" });
-                    await pause(330);
-                    return running;
-                }
-
-                async function typeValue(key, text) {
-                    const value = mount.querySelector(`[data-tutorial-value="${key}"]`);
-                    if (!value) return false;
-                    value.textContent = "";
-                    for (const character of text) {
-                        await pause(92);
-                        if (!running) return false;
-                        value.textContent += character;
-                    }
-                    await pause(220);
-                    return running;
-                }
-
-                async function eraseValue(key) {
-                    const value = mount.querySelector(`[data-tutorial-value="${key}"]`);
-                    while (running && value && value.textContent) {
-                        await pause(76);
-                        value.textContent = value.textContent.slice(0, -1);
-                    }
-                    await pause(180);
-                    return running;
-                }
-
-                async function play() {
-                    while (running) {
-                        render("home");
-                        cursor.style.opacity = "0";
-                        await pause(650);
-                        if (!await click("multiplayer")) return;
-
-                        render("list");
-                        await pause(460);
-                        if (!await click("add")) return;
-
-                        render("add");
-                        await pause(380);
-                        if (!await click("name")) return;
-                        if (!await typeValue("name", "mingkong")) return;
-                        if (!await click("address")) return;
-                        if (!await typeValue("address", "mk000.cc")) return;
-                        if (!await eraseValue("address")) return;
-                        if (!await typeValue("address", "mk.mingkongtown.top")) return;
-                        if (!await click("done")) return;
-
-                        render("list", { hasServer: true });
-                        await pause(460);
-                        if (!await click("server")) return;
-                        render("list", { hasServer: true, selected: true });
-                        await pause(260);
-                        if (!await click("join")) return;
-                        await pause(1000);
-                    }
-                }
-
-                play();
-                return { stop: () => { running = false; } };
-            }
-
-            const fallbackTutorial = createTutorialFallback(tutorialMount);
-
-            try {
-                const [reactModule, reactDomModule, framerModule] = await Promise.all([
-                    import("https://esm.sh/react@18.2.0"),
-                    import("https://esm.sh/react-dom@18.2.0/client"),
-                    import("https://esm.sh/framer-motion@12.23.12?deps=react@18.2.0,react-dom@18.2.0")
-                ]);
-                const React = reactModule.default;
-                const { createRoot } = reactDomModule;
-                const { AnimatePresence, motion } = framerModule;
-                const { useCallback, useEffect, useRef, useState } = React;
-                const h = React.createElement;
-                const stageTransition = { duration: 0.32, ease: [0.22, 1, 0.36, 1] };
-
-                function TutorialButton({ buttonRef, children, className = "", disabled = false }) {
-                    return h("button", {
-                        ref: buttonRef,
-                        className: `mc-button ${className}`,
-                        type: "button",
-                        tabIndex: -1,
-                        disabled
-                    }, children);
-                }
-
-                function PingBars() {
-                    return h("span", { className: "tutorial-ping", "aria-label": "网络连接良好" },
-                        h("i"), h("i"), h("i")
-                    );
-                }
-
-                function TutorialApp() {
-                    const rootRef = useRef(null);
-                    const targetRefs = useRef({});
-                    const currentTarget = useRef(null);
-                    const [stage, setStage] = useState("home");
-                    const [name, setName] = useState("");
-                    const [address, setAddress] = useState("");
-                    const [activeField, setActiveField] = useState("");
-                    const [hasServer, setHasServer] = useState(false);
-                    const [selected, setSelected] = useState(false);
-                    const [joined, setJoined] = useState(false);
-                    const [cursor, setCursor] = useState({ x: 24, y: 24, visible: false, pressed: false });
-
-                    const positionCursor = useCallback(targetRef => {
-                        const stageElement = rootRef.current;
-                        const targetElement = targetRef?.current;
-                        if (!stageElement || !targetElement) return;
-
-                        const stageRect = stageElement.getBoundingClientRect();
-                        const targetRect = targetElement.getBoundingClientRect();
-                        setCursor(previous => ({
-                            ...previous,
-                            x: targetRect.left - stageRect.left + targetRect.width * 0.5,
-                            y: targetRect.top - stageRect.top + targetRect.height * 0.5,
-                            visible: true
-                        }));
-                    }, []);
-
-                    useEffect(() => {
-                        const updateCursorPosition = () => positionCursor(currentTarget.current);
-                        window.addEventListener("resize", updateCursorPosition);
-                        return () => window.removeEventListener("resize", updateCursorPosition);
-                    }, [positionCursor]);
-
-                    useEffect(() => {
-                        let cancelled = false;
-                        const timers = [];
-                        const pause = milliseconds => new Promise(resolve => {
-                            const timer = window.setTimeout(resolve, milliseconds);
-                            timers.push(timer);
-                        });
-                        const nextFrame = () => new Promise(resolve => window.requestAnimationFrame(resolve));
-                        const wait = async milliseconds => {
-                            await pause(milliseconds);
-                            return !cancelled;
-                        };
-                        const moveTo = async target => {
-                            currentTarget.current = target;
-                            await nextFrame();
-                            if (cancelled) return false;
-                            positionCursor(target);
-                            return wait(620);
-                        };
-                        const click = async target => {
-                            if (!await moveTo(target)) return false;
-                            setCursor(previous => ({ ...previous, pressed: true }));
-                            if (!await wait(145)) return false;
-                            setCursor(previous => ({ ...previous, pressed: false }));
-                            return wait(310);
-                        };
-                        const changeStage = async nextStage => {
-                            setStage(nextStage);
-                            setActiveField("");
-                            currentTarget.current = null;
-                            if (!await wait(410)) return false;
-                            return true;
-                        };
-                        const typeText = async (text, setValue) => {
-                            setValue("");
-                            for (const character of text) {
-                                if (!await wait(96)) return false;
-                                setValue(previous => `${previous}${character}`);
-                            }
-                            return wait(260);
-                        };
-                        const eraseText = async setValue => {
-                            for (let length = 8; length >= 0; length -= 1) {
-                                if (!await wait(78)) return false;
-                                setValue(previous => previous.slice(0, Math.max(0, length - 1)));
-                            }
-                            return wait(220);
-                        };
-
-                        async function playTutorial() {
-                            while (!cancelled) {
-                                setStage("home");
-                                setName("");
-                                setAddress("");
-                                setHasServer(false);
-                                setSelected(false);
-                                setJoined(false);
-                                setCursor({ x: 38, y: 52, visible: false, pressed: false });
-                                if (!await wait(700)) return;
-
-                                if (!await click(targetRefs.current.multiplayer)) return;
-                                if (!await changeStage("list")) return;
-                                if (!await wait(430)) return;
-
-                                if (!await click(targetRefs.current.add)) return;
-                                if (!await changeStage("add")) return;
-
-                                if (!await click(targetRefs.current.name)) return;
-                                setActiveField("name");
-                                if (!await typeText("mingkong", setName)) return;
-
-                                if (!await click(targetRefs.current.address)) return;
-                                setActiveField("address");
-                                if (!await typeText("mk000.cc", setAddress)) return;
-                                if (!await eraseText(setAddress)) return;
-                                if (!await typeText("mk.mingkongtown.top", setAddress)) return;
-
-                                if (!await click(targetRefs.current.done)) return;
-                                setHasServer(true);
-                                if (!await changeStage("list")) return;
-                                if (!await wait(450)) return;
-
-                                if (!await click(targetRefs.current.server)) return;
-                                setSelected(true);
-                                if (!await wait(320)) return;
-                                if (!await click(targetRefs.current.join)) return;
-                                setJoined(true);
-                                if (!await wait(1180)) return;
-                            }
-                        }
-
-                        playTutorial();
-                        return () => {
-                            cancelled = true;
-                            timers.forEach(timer => window.clearTimeout(timer));
-                        };
-                    }, [positionCursor]);
-
-                    const target = key => element => {
-                        targetRefs.current[key] = { current: element };
-                    };
-                    const serverRow = hasServer ? h(motion.button, {
-                        ref: target("server"),
-                        type: "button",
-                        tabIndex: -1,
-                        className: `tutorial-server-card ${selected ? "is-selected" : ""}`,
-                        initial: { opacity: 0, y: 16 },
-                        animate: { opacity: 1, y: 0 },
-                        transition: stageTransition
-                    },
-                        h("span", { className: "tutorial-server-icon", "aria-hidden": "true" }),
-                        h("span", { className: "tutorial-server-copy" },
-                            h("strong", null, "mingkongtown"),
-                            h("span", null, "mk.mingkongtown.top · 1.21.x")
-                        ),
-                        h(PingBars)
-                    ) : h("div", { className: "mc-list-empty" }, "还没有加入的服务器\n点击「添加服务器」开始");
-
-                    const screen = stage === "home"
-                        ? h(motion.div, {
-                            key: "home",
-                            className: "mc-tutorial-content",
-                            initial: { opacity: 0, y: 18 },
-                            animate: { opacity: 1, y: 0 },
-                            exit: { opacity: 0, y: -18 },
-                            transition: stageTransition
-                        },
-                            h("h3", { className: "mc-screen-title" }, "Minecraft: Java Edition"),
-                            h("div", { className: "mc-home-actions" },
-                                h(TutorialButton, { className: "mc-button--wide" }, "单人游戏"),
-                                h(TutorialButton, { buttonRef: target("multiplayer"), className: "mc-button--wide" }, "多人游戏"),
-                                h(TutorialButton, { className: "mc-button--wide" }, "选项…")
-                            ),
-                            h("p", { className: "mc-home-note" }, "明空生存 · 加入教程演示")
-                        )
-                        : stage === "list"
-                            ? h(motion.div, {
-                                key: `list-${hasServer}`,
-                                className: "mc-tutorial-content",
-                                initial: { opacity: 0, y: 18 },
-                                animate: { opacity: 1, y: 0 },
-                                exit: { opacity: 0, y: -18 },
-                                transition: stageTransition
-                            },
-                                h("h3", { className: "mc-screen-title" }, "多人游戏"),
-                                h("div", { className: "mc-server-list" }, serverRow),
-                                h("div", { className: "mc-list-controls" },
-                                    h(TutorialButton, {
-                                        buttonRef: target("join"),
-                                        className: `mc-button--join ${selected ? "" : "mc-button--disabled"}`,
-                                        disabled: !selected
-                                    }, "加入服务器"),
-                                    h(TutorialButton, { className: "mc-button--disabled", disabled: true }, "直接连接"),
-                                    h(TutorialButton, { buttonRef: target("add"), className: "mc-button--wide" }, "添加服务器")
-                                ),
-                                h("p", { className: "mc-screen-footnote" }, hasServer ? "选择 mingkongtown，然后加入服务器" : "服务器列表暂时为空")
-                            )
-                            : h(motion.div, {
-                                key: "add",
-                                className: "mc-tutorial-content",
-                                initial: { opacity: 0, y: 18 },
-                                animate: { opacity: 1, y: 0 },
-                                exit: { opacity: 0, y: -18 },
-                                transition: stageTransition
-                            },
-                                h("h3", { className: "mc-screen-title" }, "添加服务器"),
-                                h("div", { className: "mc-form" },
-                                    h("label", { className: "mc-field-label" },
-                                        "服务器名称",
-                                        h("span", {
-                                            ref: target("name"),
-                                            className: `mc-field-value ${activeField === "name" ? "is-active" : ""}`
-                                        }, name, activeField === "name" && h(motion.i, {
-                                            className: "mc-caret",
-                                            animate: { opacity: [1, 0.15, 1] },
-                                            transition: { duration: 0.75, repeat: Infinity }
-                                        }))
-                                    ),
-                                    h("label", { className: "mc-field-label" },
-                                        "服务器地址",
-                                        h("span", {
-                                            ref: target("address"),
-                                            className: `mc-field-value ${activeField === "address" ? "is-active" : ""}`
-                                        }, address, activeField === "address" && h(motion.i, {
-                                            className: "mc-caret",
-                                            animate: { opacity: [1, 0.15, 1] },
-                                            transition: { duration: 0.75, repeat: Infinity }
-                                        }))
-                                    ),
-                                    h("div", { className: "mc-form-actions" },
-                                        h(TutorialButton, { buttonRef: target("done"), className: "mc-button--join" }, "完成"),
-                                        h(TutorialButton, { className: "mc-button--disabled", disabled: true }, "取消")
-                                    )
-                                )
-                            );
-
-                    return h("div", { className: "join-tutorial" },
-                        h("p", { className: "join-tutorial-heading" },
-                            h("strong", null, "这样加入明空。"),
-                            h("span", null, "Auto tutorial · Loop")
-                        ),
-                        h("div", { ref: rootRef, className: "mc-tutorial-screen" },
-                            h(AnimatePresence, { mode: "wait" }, screen),
-                            h(motion.div, {
-                                className: "mc-tutorial-cursor",
-                                animate: {
-                                    x: cursor.x,
-                                    y: cursor.y,
-                                    opacity: cursor.visible ? 1 : 0,
-                                    scale: cursor.pressed ? 0.84 : 1
-                                },
-                                transition: { duration: cursor.pressed ? 0.12 : 0.46, ease: [0.22, 1, 0.36, 1] }
-                            },
-                                h("svg", { viewBox: "0 0 30 42", "aria-hidden": "true" },
-                                    h("path", { d: "M3 2 L3 34 L11 26 L17 39 L23 36 L17 23 L28 23 Z", fill: "#fff", stroke: "#111", strokeWidth: "2.8", strokeLinejoin: "miter" })
-                                )
-                            ),
-                            joined && h(motion.div, {
-                                className: "mc-tutorial-complete",
-                                initial: { opacity: 0, y: 10 },
-                                animate: { opacity: 1, y: 0 },
-                                transition: stageTransition
-                            }, "已加入服务器！")
-                        )
-                    );
-                }
-
-                fallbackTutorial.stop();
-                createRoot(tutorialMount).render(h(TutorialApp));
-            } catch (error) {
-                console.warn("Framer Motion 加载失败，已启用内建动画教程。", error);
-            }
-        }
-    </script>
-    <script type="text/plain" id="legacy-react-status-source">
-        try {
-        const [reactModule, reactDomModule, framerModule] = await Promise.all([
-            import("https://esm.sh/react@18.2.0"),
-            import("https://esm.sh/react-dom@18.2.0/client"),
-            import("https://esm.sh/framer-motion?deps=react@18.2.0,react-dom@18.2.0")
-        ]);
-        const React = reactModule.default;
-        const { useCallback, useEffect, useMemo, useState } = reactModule;
-        const { createRoot } = reactDomModule;
-        const { AnimatePresence, motion } = framerModule;
-
-        const h = React.createElement;
-        const API_URLS = [
-            "https://api.mcsrvstat.us/3/mk000.cc",
-            "https://api.mcsrvstat.us/2/mk000.cc"
-        ];
-        const SERVER_ADDRESS = "mk000.cc";
-        const REFRESH_INTERVAL = 30000;
-
-        const defaultSnapshot = {
-            online: null,
-            onlinePlayers: 0,
-            maxPlayers: 0,
-            version: "读取中",
-            motdHtml: "正在读取服务器 MOTD...",
-            icon: "",
-            situation: "正在检测",
-            statusText: "正在获取服务器状态...",
-            lastUpdated: "--:--"
-        };
-
-        function sanitizeMotdHtml(lines) {
-            if (!Array.isArray(lines) || lines.length === 0) return "暂无 MOTD";
-
-            const template = document.createElement("template");
-            template.innerHTML = lines.join("<br>");
-
-            function cleanNode(node) {
-                if (node.nodeType === Node.TEXT_NODE) {
-                    return document.createTextNode(node.textContent || "");
-                }
-
-                if (node.nodeType !== Node.ELEMENT_NODE) {
-                    return document.createTextNode("");
-                }
-
-                if (node.tagName === "BR") {
-                    return document.createElement("br");
-                }
-
-                if (node.tagName === "SPAN") {
-                    const span = document.createElement("span");
-                    if (node.style.color) span.style.color = node.style.color;
-                    if (node.style.backgroundColor) span.style.backgroundColor = node.style.backgroundColor;
-                    node.childNodes.forEach(child => span.appendChild(cleanNode(child)));
-                    return span;
-                }
-
-                const fragment = document.createDocumentFragment();
-                node.childNodes.forEach(child => fragment.appendChild(cleanNode(child)));
-                return fragment;
-            }
-
-            const output = document.createElement("div");
-            template.content.childNodes.forEach(node => output.appendChild(cleanNode(node)));
-            return output.innerHTML || "暂无 MOTD";
-        }
-
-        function timeLabel(date = new Date()) {
-            return date.toLocaleTimeString("zh-CN", {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false
-            });
-        }
-
-        function normalizeServerData(data) {
-            const online = Boolean(data?.online);
-            const onlinePlayers = online ? Number(data?.players?.online || 0) : 0;
-            const maxPlayers = Number(data?.players?.max || 0);
-            const version = data?.version || data?.protocol?.name || "未知版本";
-            const icon = typeof data?.icon === "string" ? data.icon : "";
-
-            return {
-                online,
-                onlinePlayers,
-                maxPlayers,
-                version,
-                icon,
-                motdHtml: sanitizeMotdHtml(data?.motd?.html),
-                situation: online ? "在线" : "服务器离线",
-                statusText: online ? `在线玩家 ${onlinePlayers} / ${maxPlayers || "?"}` : "服务器离线",
-                lastUpdated: timeLabel()
-            };
-        }
-
-        function buildChart(points, maxPlayers) {
-            const width = 620;
-            const height = 150;
-            const pad = 12;
-            const usableWidth = width - pad * 2;
-            const usableHeight = height - pad * 2;
-            const values = points.length ? points : [{ online: 0 }];
-            const maxValue = Math.max(maxPlayers || 0, ...values.map(point => point.online), 1);
-
-            const coords = values.map((point, index) => {
-                const x = values.length === 1 ? pad : pad + (index / (values.length - 1)) * usableWidth;
-                const y = height - pad - (point.online / maxValue) * usableHeight;
-                return { x, y, point };
-            });
-
-            const line = coords.map((coord, index) => `${index === 0 ? "M" : "L"} ${coord.x.toFixed(2)} ${coord.y.toFixed(2)}`).join(" ");
-            const area = `${line} L ${coords[coords.length - 1].x.toFixed(2)} ${height - pad} L ${coords[0].x.toFixed(2)} ${height - pad} Z`;
-            return { width, height, line, area, coords, maxValue };
-        }
-
-        function AnimatedText({ value, className }) {
-            return h(AnimatePresence, { mode: "popLayout", initial: false },
-                h(motion.span, {
-                    key: String(value),
-                    className,
-                    initial: { y: 22, opacity: 0 },
-                    animate: { y: 0, opacity: 1 },
-                    exit: { y: -22, opacity: 0 },
-                    transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
-                }, value)
-            );
-        }
-
-        function ServerIcon({ icon }) {
-            if (icon) {
-                return h("img", { src: icon, alt: "服务器图标" });
-            }
-
-            return h("i", { "data-lucide": "server" });
-        }
-
-        function PlayerChart({ history, maxPlayers }) {
-            const chart = useMemo(() => buildChart(history, maxPlayers), [history, maxPlayers]);
-            const latest = history[history.length - 1];
-
-            return h(motion.div, {
-                className: "status-chart-card",
-                layout: true,
-                transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
-            },
-                h("div", { className: "chart-head" },
-                    h("span", null, "Realtime Players"),
-                    h("span", null, latest ? `${latest.label} 更新` : "等待首个数据点")
-                ),
-                h("svg", {
-                    className: "player-chart",
-                    viewBox: `0 0 ${chart.width} ${chart.height}`,
-                    role: "img",
-                    "aria-label": "实时在线玩家折线图",
-                    preserveAspectRatio: "none"
-                },
-                    h("line", { className: "chart-grid", x1: "12", y1: "38", x2: "608", y2: "38" }),
-                    h("line", { className: "chart-grid", x1: "12", y1: "82", x2: "608", y2: "82" }),
-                    h("line", { className: "chart-grid", x1: "12", y1: "126", x2: "608", y2: "126" }),
-                    h(motion.path, {
-                        className: "chart-area",
-                        d: chart.area,
-                        animate: { d: chart.area },
-                        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
-                    }),
-                    h(motion.path, {
-                        className: "chart-line",
-                        d: chart.line,
-                        animate: { d: chart.line },
-                        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
-                    }),
-                    chart.coords.map((coord, index) => h(motion.circle, {
-                        key: `${coord.point.label}-${index}`,
-                        className: "chart-dot",
-                        cx: coord.x,
-                        cy: coord.y,
-                        r: index === chart.coords.length - 1 ? 6 : 4,
-                        initial: { scale: 0 },
-                        animate: { scale: 1 },
-                        transition: { duration: 0.24 }
-                    }))
-                )
-            );
-        }
-
-        function StatusMetrics({ snapshot }) {
-            const situationClass = snapshot.online ? "online" : "offline";
-
-            return h(motion.div, { className: "status-metrics", layout: true },
-                h("div", { className: "metric-cell" },
-                    h("span", { className: "metric-label" }, "在线人数"),
-                    h(AnimatedText, {
-                        className: "metric-value",
-                        value: `${snapshot.onlinePlayers} / ${snapshot.maxPlayers || "?"}`
-                    }),
-                    h("span", { className: "metric-note" }, "随折线图同步更新")
-                ),
-                h("div", { className: "metric-cell" },
-                    h("span", { className: "metric-label" }, "服务器情况"),
-                    h(AnimatedText, {
-                        className: `metric-value ${situationClass}`,
-                        value: snapshot.situation
-                    }),
-                    h("span", { id: "serverStatus", className: "metric-note" }, snapshot.statusText)
-                ),
-                h("div", { className: "metric-cell" },
-                    h("span", { className: "metric-label" }, "版本 / 更新时间"),
-                    h(AnimatedText, {
-                        className: "metric-value",
-                        value: snapshot.version
-                    }),
-                    h("span", { className: "metric-note" }, snapshot.lastUpdated)
-                )
-            );
-        }
-
-        function ServerStatusApp() {
-            const [snapshot, setSnapshot] = useState(defaultSnapshot);
-            const [history, setHistory] = useState([]);
-
-            const updateStatus = useCallback(async () => {
-                setSnapshot(previous => ({
-                    ...previous,
-                    statusText: previous.online === null ? "正在获取服务器状态..." : "正在刷新服务器状态..."
-                }));
-
-                try {
-                    let data = null;
-                    let requestError = null;
-
-                    for (const apiUrl of API_URLS) {
-                        try {
-                            const response = await fetch(`${apiUrl}?t=${Date.now()}`, { cache: "no-store" });
-                            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                            data = await response.json();
-                            break;
-                        } catch (error) {
-                            requestError = error;
-                        }
-                    }
-
-                    if (!data) throw requestError || new Error("No server status payload");
-                    const next = normalizeServerData(data);
-
-                    setSnapshot(next);
-                    setHistory(previous => {
-                        const point = {
-                            online: next.onlinePlayers,
-                            max: next.maxPlayers,
-                            label: next.lastUpdated
-                        };
-                        return [...previous, point].slice(-24);
-                    });
-                } catch (error) {
-                    setSnapshot(previous => ({
-                        ...previous,
-                        online: null,
-                        onlinePlayers: 0,
-                        situation: "状态未知",
-                        statusText: "无法获取服务器状态",
-                        lastUpdated: timeLabel()
-                    }));
-                }
-            }, []);
-
-            useEffect(() => {
-                window.mingkongRefreshStatus = updateStatus;
-                updateStatus();
-                const timer = window.setInterval(updateStatus, REFRESH_INTERVAL);
-
-                return () => {
-                    window.clearInterval(timer);
-                    if (window.mingkongRefreshStatus === updateStatus) {
-                        delete window.mingkongRefreshStatus;
-                    }
-                };
-            }, [updateStatus]);
-
-            useEffect(() => {
-                if (window.lucide) window.lucide.createIcons();
-            }, [snapshot.icon]);
-
-            const playerTotal = `${snapshot.maxPlayers || "?"}`;
-
-            return h(React.Fragment, null,
-                h(motion.div, {
-                    className: `mc-server-card ${snapshot.online ? "is-online" : "is-offline"}`,
-                    layout: true,
-                    initial: { y: 26, opacity: 0 },
-                    animate: { y: 0, opacity: 1 },
-                    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
-                },
-                    h("div", { className: "mc-server-icon" }, h(ServerIcon, { icon: snapshot.icon })),
-                    h("div", { className: "mc-server-main" },
-                        h("div", { className: "mc-server-topline" },
-                            h("h3", { className: "mc-server-title" }, "明空原版生存"),
-                            h(AnimatedText, { className: "mc-version", value: snapshot.version })
-                        ),
-                        h(motion.div, {
-                            className: "mc-motd",
-                            key: snapshot.motdHtml,
-                            initial: { opacity: 0, y: 10 },
-                            animate: { opacity: 1, y: 0 },
-                            transition: { duration: 0.36 },
-                            dangerouslySetInnerHTML: { __html: snapshot.motdHtml }
-                        }),
-                        h("div", { className: "mc-address-row" },
-                            h("span", null, "服务器地址"),
-                            h("code", { id: "serverIP" }, SERVER_ADDRESS)
-                        )
-                    ),
-                    h("div", { className: "legacy-player-total" },
-                        h(AnimatedText, { value: snapshot.onlinePlayers }),
-                        h("small", null, `/ ${playerTotal} 位玩家`),
-                        h("div", { className: "mc-ping", "aria-label": snapshot.situation },
-                            h("span", null),
-                            h("span", null),
-                            h("span", null)
-                        )
-                    )
-                ),
-                h(PlayerChart, { history, maxPlayers: snapshot.maxPlayers }),
-                h(StatusMetrics, { snapshot })
-            );
-        }
-
-        const mount = document.getElementById("server-status-app");
-        if (mount) {
-            window.mingkongStatusMode = "framer";
-            window.clearInterval(window.mingkongFallbackTimer);
-            createRoot(mount).render(h(ServerStatusApp));
-        }
-        } catch (error) {
-            console.warn("Framer Motion 状态面板加载失败，已保留内建状态面板。", error);
-        }
-    </script>
-    <script type="module">
-        import("https://esm.sh/framer-motion@12.23.12?bundle").then(({ animate }) => {
-            const statusEase = [0.22, 1, 0.36, 1];
-
-            window.mingkongAnimateStatus = elements => {
-                elements.forEach((element, index) => {
-                    animate(element, {
-                        opacity: [0, 1],
-                        y: [16, 0]
-                    }, {
-                        duration: 0.42,
-                        delay: index * 0.04,
-                        ease: statusEase
-                    });
-                });
-            };
-
-            window.mingkongAnimateChart = (line, dots) => {
-                const length = line.getTotalLength();
-                line.style.strokeDasharray = String(length);
-                animate(line, {
-                    strokeDashoffset: [length, 0]
-                }, {
-                    duration: 0.7,
-                    ease: statusEase
-                });
-
-                dots.forEach((dot, index) => {
-                    animate(dot, {
-                        scale: [0, 1]
-                    }, {
-                        duration: 0.28,
-                        delay: index * 0.025,
-                        ease: statusEase
-                    });
-                });
-            };
-        }).catch(error => {
-            console.warn("Framer Motion 动画加载失败，状态数据仍会正常显示。", error);
-        });
+            refreshStatus();
+            window.setInterval(refreshStatus, 60000);
+        }());
     </script>
 </body>
 </html>
